@@ -1,21 +1,23 @@
 [package]
 name = "spinach-parser"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "LALR parser for the Spinach language"
-authors = ["turboOrange"]
+description = "Fast Rust (LALRPOP) parser for the Spinach language, exposed to Python via pyo3"
+authors = ["Cedrick Gauthier"]
 license = "MIT"
-repository = "https://github.com/spinachlang/spinachlang"
-build = "build.rs"                                        # Add this line to specify the build script
+repository = "https://github.com/spinachlang/spinach-parser"
+build = "build.rs"
 
 [lib]
 name = "spinach_parser"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-lalrpop-util = { version = "0.20.0", features = ["lexer"] }
-regex = "1.9.5"
-pyo3 = { version = "0.19", features = ["extension-module"] }
+lalrpop-util = { version = "0.22", features = ["lexer"] }
+regex = "1"
+pyo3 = { version = "0.26", features = ["abi3-py310", "extension-module"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
 [build-dependencies]
-lalrpop = "0.20.0"
+lalrpop = "0.22"

@@ -1,69 +1,75 @@
-#[derive(Debug, Clone)]
+use serde::Serialize;
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+#[serde(untagged)]
+pub enum Num {
+    Int(i64),
+    Float(f64),
+}
+
+impl Num {
+    pub fn as_index(&self, what: &str) -> Result<i64, String> {
+        match self {
+            Num::Int(i) if *i >= 0 => Ok(*i),
+            _ => Err(format!("{what} must be a non-negative integer, got {self:?}")),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(untagged)]
+pub enum Atom {
+    Name(String),
+    Num(Num),
+    QubitRef(String, Num),
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(untagged)]
+pub enum Target {
+    Name(String),
+    Num(Num),
+    List(Vec<Atom>),
+    QubitRef(String, Num),
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum Part {
+    Gate { name: String, args: Vec<Atom> },
+    Ref { name: String, rev: bool },
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
 pub enum Statement {
-    Declaration(Declaration),
-    Action(Action),
-}
-
-#[derive(Debug, Clone)]
-pub enum Declaration {
-    Qubit(QubitDecl),
-    List(ListDecl),
-    Instruction(InstructionDecl),
-}
-
-#[derive(Debug, Clone)]
-pub struct QubitDecl {
-    pub name: String,
-    pub number: u32,
-}
-
-#[derive(Debug, Clone)]
-pub struct ListDecl {
-    pub name: String,
-    pub items: Vec<ListItem>,
-}
-
-#[derive(Debug, Clone)]
-pub struct InstructionDecl {
-    pub name: String,
-    pub pipeline: Vec<GateElement>,
-}
-
-#[derive(Debug, Clone)]
-pub enum GateElement {
-    Gate {
+    QubitDecl {
         name: String,
-        args: Vec<ArgType>,
+        register: Option<String>,
+        index: Num,
     },
-    NamedPipe {
+    BitDecl {
         name: String,
-        reverse: bool,
+        register: Option<String>,
+        index: Num,
     },
-}
-
-#[derive(Debug, Clone)]
-pub enum ListItem {
-    Name(String),
-    Number(u32),
-}
-
-#[derive(Debug, Clone)]
-pub enum ArgType {
-    Name(String),
-    Number(u32),
-}
-
-#[derive(Debug, Clone)]
-pub struct Action {
-    pub target: ActionTarget,
-    pub index: Option<u32>,
-    pub pipeline: Vec<GateElement>,
-}
-
-#[derive(Debug, Clone)]
-pub enum ActionTarget {
-    Name(String),
-    Number(u32),
-    List(Vec<ListItem>),
-    All,
+    ListDecl {
+        name: String,
+        items: Vec<Atom>,
+    },
+    InstructionDecl {
+        name: String,
+        pipeline: Vec<Part>,
+    },
+    Action {
+        target: Target,
+        count: Option<Num>,
+        pipeline: Vec<Part>,
+    },
+    Conditional {
+        target: Target,
+        bit: String,
+        if_pipeline: Vec<Part>,
+        else_pipeline: Option<Vec<Part>>,
+    },
 }
