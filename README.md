@@ -15,8 +15,12 @@ statements = json.loads(spinach_parser.parse("bell : H | CX(1)\n0 -> bell | bell
 `parse(code)` returns the program as a JSON array of statements; syntax and validation
 errors raise `ValueError` with a `line L, col C: ...` message.
 
-`spinachlang` uses it automatically when installed (`pip install "spinachlang[rust]"`)
-and falls back to its pure-Python Lark parser otherwise. Both produce identical ASTs.
+`spinachlang` uses it as a hard dependency (`spinach-parser>=0.3.1`); the old pure-Python
+Lark parser was removed. Both produced identical ASTs.
+
+Since 0.3.1, declaration and import statements also carry a `span: [start, end]` field
+(byte offsets of the declared name in the source), which the spinachlang LSP server uses
+for go-to-definition, references, rename and the document outline.
 
 ## Build
 

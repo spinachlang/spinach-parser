@@ -118,7 +118,7 @@ fn validate(statements: &mut [Statement]) -> Result<(), String> {
                     convert_atom(item)?;
                 }
             }
-            Statement::InstructionDecl { name, params, pipeline } => {
+            Statement::InstructionDecl { name, params, pipeline, .. } => {
                 let mut seen = std::collections::HashSet::new();
                 for p in params.iter() {
                     if !seen.insert(p) {
@@ -190,4 +190,39 @@ fn spinach_parser(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(parse, m)?)?;
     m.add_function(wrap_pyfunction!(try_parse, m)?)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod span_tests {
+    use super::*;
+
+    #[test]
+    fn declaration_and_import_spans_are_byte_offsets() {
+        let code = "q0 : q 0\npair : [q0, q1]\nrot(t) : RZ(t)\nfrom bell import bell\nimport adder as add\nq0 -> rot(0.5)\n";
+        let stmts = parse_inner(code).unwrap();
+        let span_of = |s: &Statement| -> (usize, usize) {
+            match s {
+                Statement::QubitDecl { span, .. }
+                | Statement::BitDecl { span, .. }
+                | Statement::ListDecl { span, .. }
+                | Statement::InstructionDecl { span, .. }
+                | Statement::Import { span, .. }
+                | Statement::FromImport { span, .. } => span.unwrap(),
+                other => panic!("unexpected statement {other:?}"),
+            }
+        };
+        let names = ["q0", "pair", "rot", "bell", "add"];
+        for (stmt, name) in stmts.iter().zip(names) {
+            let (l, r) = span_of(stmt);
+            assert_eq!(&code[l..r], name, "span of {name}");
+        }
+        assert!(matches!(stmts[5], Statement::Action { .. }));
+    }
+
+    #[test]
+    fn spans_survive_json_roundtrip() {
+        let code = "q0 : q 0\n";
+        let json = serde_json::to_string(&parse_inner(code).unwrap()).unwrap();
+        assert!(json.contains("\"span\":[0,2]"), "json was: {json}");
+    }
 }

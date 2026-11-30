@@ -1,5 +1,8 @@
 use serde::Serialize;
 
+/// Byte-offset span of a token in the source: (start, end).
+pub type Span = (usize, usize);
+
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 #[serde(untagged)]
 pub enum Num {
@@ -63,20 +66,28 @@ pub enum Statement {
         name: String,
         register: Option<String>,
         index: Num,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        span: Option<Span>,
     },
     BitDecl {
         name: String,
         register: Option<String>,
         index: Num,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        span: Option<Span>,
     },
     ListDecl {
         name: String,
         items: Vec<Atom>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        span: Option<Span>,
     },
     InstructionDecl {
         name: String,
         params: Vec<String>,
         pipeline: Vec<Part>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        span: Option<Span>,
     },
     Action {
         target: Target,
@@ -86,11 +97,15 @@ pub enum Statement {
     Import {
         module: String,
         alias: Option<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        span: Option<Span>,
     },
     FromImport {
         module: String,
         items: Vec<(String, Option<String>)>,
         star: bool,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        span: Option<Span>,
     },
     Export {
         names: Vec<String>,
