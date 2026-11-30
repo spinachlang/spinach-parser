@@ -533,7 +533,6 @@ dependencies = [
  "lalrpop",
  "lalrpop-util",
  "pyo3",
- "regex",
  "serde",
  "serde_json",
 ]

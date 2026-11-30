@@ -1,5 +1,5 @@
 // auto-generated: "lalrpop 0.22.2"
-// sha3: 1132918693374ed7245458d4144a5852542374862e4dfbec73de494738c4b9d7
+// sha3: c74d7526c236234ab8ea149cb08399373906d20d4e2ba6d4a36c689827ada020
 use crate::ast::*;
 use crate::lexer::Tok;
 #[allow(unused_extern_crates)]
@@ -33,178 +33,234 @@ mod __parse__Start {
         Variant5(Option<Vec<Atom>>),
         Variant6(Atom),
         Variant7(Vec<Part>),
-        Variant8(Part),
-        Variant9(String),
-        Variant10(Option<String>),
-        Variant11(Num),
-        Variant12(Option<Num>),
-        Variant13(Vec<Statement>),
-        Variant14(Target),
+        Variant8(String),
+        Variant9(Part),
+        Variant10((String, Option<String>)),
+        Variant11(Vec<(String, Option<String>)>),
+        Variant12(Option<String>),
+        Variant13(Num),
+        Variant14(Option<Num>),
+        Variant15(Vec<Statement>),
+        Variant16(Target),
     }
     const __ACTION: &[i8] = &[
         // State 0
-        0, 0, 0, 0, -46, 0, 0, 0, 0, -46, 24, 0, 0, 0, 0, 0, -46, -46,
+        0, 0, 0, 0, -59, 0, 0, 0, 0, -59, 0, -59, -59, -59, 0, 32, 0, 0, 0, 0, 0, -59, -59,
         // State 1
-        0, 0, 0, 0, -46, 0, 0, 0, 0, -46, 25, 0, 0, 0, 0, 0, -46, -46,
+        0, 0, 0, 0, -59, 0, 0, 0, 0, -59, 0, -59, -59, -59, 0, 33, 0, 0, 0, 0, 0, -59, -59,
         // State 2
-        0, 0, 0, 0, 7, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 7, 0, 0, 0, 0, 43, 0, 9, 8, 44, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 3
-        0, 0, 0, 0, 7, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 7, 0, 0, 0, 0, 43, 0, 9, 8, 44, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 4
-        -53, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34,
+        -26, 0, 11, 0, 0, 0, 0, 0, 0, 0, -26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46,
         // State 5
-        0, 0, 0, 0, -47, 0, 0, 0, 0, -47, 24, 0, 0, 0, 0, 0, -47, -47,
+        0, 0, 0, 0, -60, 0, 0, 0, 0, -60, 0, -60, -60, -60, 0, 32, 0, 0, 0, 0, 0, -60, -60,
         // State 6
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 7
-        0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 12, 11, 0, 0, 48, 33, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 8
-        0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 48, 33, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 9
-        0, 0, 0, 0, 0, -12, -12, 0, -12, 0, 0, 0, 0, 0, 0, 0, 0, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 10
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 15, 0, 0, 66, 45, 46,
         // State 11
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 45, 46,
         // State 12
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 33, 0,
+        0, 0, 0, 0, 0, -26, -26, 0, -26, 0, -26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46,
         // State 13
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 33, 0,
+        0, 0, 0, 0, 7, 0, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 14
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 15
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 33, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 16
-        0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 45, 0,
         // State 17
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 45, 0,
         // State 18
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 19
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 20
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 34,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 21
-        0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 48, 33, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 45, 0,
         // State 22
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 23
-        0, 0, 0, 0, -3, 0, 0, 0, 0, -3, -3, 0, 0, 0, 0, 0, -3, -3,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46,
         // State 24
-        0, 0, 0, 0, -4, 0, 0, 0, 0, -4, -4, 0, 0, 0, 0, 0, -4, -4,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46,
         // State 25
-        0, 0, 0, 0, -51, 0, 0, 0, 0, -51, -51, 0, 0, 0, 0, 0, -51, -51,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 26
-        0, 0, 0, 0, -50, 0, 0, 0, 0, -50, -50, 0, 0, 0, 0, 0, -50, -50,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 27
-        0, 0, 0, 0, -49, 0, 0, 0, 0, -49, -49, 0, 0, 0, 0, 0, -49, -49,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
         // State 28
-        -55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 46,
         // State 29
-        -54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 45, 0,
         // State 30
-        9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 31
-        -56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, -3, 0, 0, 0, 0, -3, 0, -3, -3, -3, 0, -3, 0, 0, 0, 0, 0, -3, -3,
         // State 32
-        -34, -34, -34, -34, -34, -34, -34, 0, -34, -34, -34, 0, 0, -34, -34, 0, -34, -34,
+        0, 0, 0, 0, -4, 0, 0, 0, 0, -4, 0, -4, -4, -4, 0, -4, 0, 0, 0, 0, 0, -4, -4,
         // State 33
-        -37, 0, 0, 0, -37, -37, -37, 0, -37, -37, -37, 0, 0, 0, 0, -37, -37, -37,
+        0, 0, 0, 0, -64, 0, 0, 0, 0, -64, 0, -64, -64, -64, 0, -64, 0, 0, 0, 0, 0, -64, -64,
         // State 34
-        -52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, -63, 0, 0, 0, 0, -63, 0, -63, -63, -63, 0, -63, 0, 0, 0, 0, 0, -63, -63,
         // State 35
-        0, 0, 0, 0, -48, 0, 0, 0, 0, -48, 25, 0, 0, 0, 0, 0, -48, -48,
+        0, 0, 0, 0, -62, 0, 0, 0, 0, -62, 0, -62, -62, -62, 0, -62, 0, 0, 0, 0, 0, -62, -62,
         // State 36
-        0, 0, 0, 0, 0, -32, -32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        -68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 37
-        0, 0, 0, 0, 0, 53, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, -66, 0, 0, 0, 0, -66, 0, -66, -66, -66, 0, -66, 0, 0, 0, 0, 0, -66, -66,
         // State 38
-        0, 0, 0, 0, 0, -13, -13, 0, -13, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, -65, 0, 0, 0, 0, -65, 0, -65, -65, -65, 0, -65, 0, 0, 0, 0, 0, -65, -65,
         // State 39
-        0, 0, 0, -41, -41, 0, 0, 0, -41, -41, -41, 0, 0, 0, 0, 0, -41, -41,
+        -70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 40
-        0, 0, 0, 16, -25, 0, 0, 0, 0, -25, -25, 0, 0, 0, 0, 0, -25, -25,
+        -69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 41
-        0, 0, 0, 0, -24, 0, 0, 0, 0, -24, -24, 0, 0, 0, 0, 0, -24, -24,
+        12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 42
-        0, 55, 0, -42, -42, 0, 0, 0, -42, -42, -42, 0, 0, -42, 0, 0, -42, -42,
+        -71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 43
-        0, 0, 0, 0, -23, 0, 0, 0, 0, -23, -23, 0, 0, 0, 0, 0, -23, -23,
+        0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 44
-        0, 0, 0, -29, -29, 0, 0, 0, -29, -29, -29, 0, 0, 0, 0, 0, -29, -29,
+        -46, -46, -46, -46, -46, -46, -46, 0, -46, -46, -46, -46, -46, -46, -46, -46, 0, 0, -46, -46, 0, -46, -46,
         // State 45
-        0, 0, 0, -40, -40, 0, 0, 0, -40, -40, -40, 0, 0, 0, 0, 0, -40, -40,
+        -49, 0, 0, 0, -49, -49, -49, 0, -49, -49, 0, -49, -49, -49, 0, -49, 0, 0, 0, 0, -49, -49, -49,
         // State 46
-        0, 0, 0, -26, -26, 0, 0, 17, -26, -26, -26, 0, 0, -26, 0, 0, -26, -26,
+        -67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 47
-        0, 0, 0, -57, -57, 0, 0, -57, -57, -57, -57, 0, 0, -57, 0, 0, -57, -57,
+        0, 0, 0, 0, -61, 0, 0, 0, 0, -61, 0, -61, -61, -61, 0, 33, 0, 0, 0, 0, 0, -61, -61,
         // State 48
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, -44, -44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 49
-        0, 0, 0, -41, -41, 0, 0, 0, 0, -41, -41, 0, 0, -14, 0, 0, -41, -41,
+        0, 0, 0, 0, 0, -12, -12, 0, -12, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 50
-        0, 0, 0, 16, -6, 0, 0, 0, 0, -6, -6, 0, 0, 0, 0, 0, -6, -6,
+        0, 0, 0, 0, 0, 71, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 51
-        0, 0, 0, -40, -40, 0, 0, 0, 0, -40, -40, 0, 0, -15, 0, 0, -40, -40,
+        0, 0, 0, 0, 0, -13, -13, 0, -13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 52
-        -31, 0, 0, 0, -31, 0, 0, 0, 0, -31, -31, 0, 0, 0, 0, 0, -31, -31,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 53
-        0, 0, 0, 0, 0, -11, -11, 0, -11, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, -26, 0, -26, -26, 0, 0, 0, -26, -26, -26, -26, -26, -26, -26, -26, 0, 0, -26, -26, 0, -26, -26,
         // State 54
-        0, 0, 0, -43, -43, 0, 0, 0, -43, -43, -43, 0, 0, -43, 0, 0, -43, -43,
+        0, 0, 0, 0, -39, 0, 0, 0, 0, -39, 10, -39, -39, -39, 21, -39, 0, 0, 0, 0, 0, -39, -39,
         // State 55
-        0, 0, 0, 0, -22, 0, 0, 0, 0, -22, -22, 0, 0, 0, 0, 0, -22, -22,
+        -27, -27, 0, -27, -27, -27, -27, 0, -27, -27, -27, -27, -27, -27, -27, -27, 0, 0, -27, -27, 0, -27, -27,
         // State 56
-        0, 0, 0, 0, -20, 0, 0, 0, 0, -20, -20, 0, 0, 0, 0, 0, -20, -20,
+        0, -56, 0, -56, -56, 0, 0, 0, -56, -56, 10, -56, -56, -56, 0, -56, 0, 0, -56, -56, 0, -56, -56,
         // State 57
-        0, 0, 0, 16, -5, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, -5, -5,
+        0, 0, 0, -53, -53, 0, 0, 0, -53, -53, 0, -53, -53, -53, 0, -53, 0, 0, 0, 0, 0, -53, -53,
         // State 58
-        0, 0, 0, 16, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 22, -25, 0, 0, 0, 0, -25, 0, -25, -25, -25, 0, -25, 0, 0, 0, 0, 0, -25, -25,
         // State 59
-        0, 0, 0, 0, 0, -33, -33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, -24, 0, 0, 0, 0, -24, 0, -24, -24, -24, 0, -24, 0, 0, 0, 0, 0, -24, -24,
         // State 60
-        0, 0, 0, -30, -30, 0, 0, 0, -30, -30, -30, 0, 0, 0, 0, 0, -30, -30,
+        0, 0, 0, 0, -23, 0, 0, 0, 0, -23, 0, -23, -23, -23, 0, -23, 0, 0, 0, 0, 0, -23, -23,
         // State 61
-        0, 0, 0, 0, 0, 0, 21, 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, -33, -33, 0, 0, 0, -33, -33, 0, -33, -33, -33, 0, -33, 0, 0, 0, 0, 0, -33, -33,
         // State 62
-        0, 0, 0, 0, 0, 0, -7, 0, -7, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, -52, -52, 0, 0, 0, -52, -52, 0, -52, -52, -52, 0, -52, 0, 0, 0, 0, 0, -52, -52,
         // State 63
-        0, 0, 0, -28, -28, 0, 0, 0, -28, -28, -28, 0, 0, -28, 0, 0, -28, -28,
+        0, 75, 0, -54, -54, 0, 0, 0, -54, -54, 0, -54, -54, -54, 0, -54, 0, 0, -54, 0, 0, -54, -54,
         // State 64
-        0, 0, 0, 0, -21, 0, 0, 0, 0, -21, -21, 0, 0, 0, 0, 0, -21, -21,
+        0, 0, 0, -30, -30, 0, 0, 23, -30, -30, 0, -30, -30, -30, 0, -30, 0, 0, -30, 0, 0, -30, -30,
         // State 65
-        0, 0, 0, 0, -19, 0, 0, 0, 0, -19, -19, 0, 0, 0, 0, 0, -19, -19,
+        0, 0, 0, -72, -72, 0, 0, -72, -72, -72, 0, -72, -72, -72, 0, -72, 0, 0, -72, 0, 0, -72, -72,
         // State 66
-        0, 0, 0, 0, -17, 0, 0, 0, 0, -17, -17, 0, 0, 0, 22, 0, -17, -17,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0,
         // State 67
-        0, 0, 0, 0, -16, 0, 0, 0, 0, -16, -16, 0, 0, -16, 0, 0, -16, -16,
+        0, 0, 0, -53, -53, 0, 0, 0, 0, -53, 0, -53, -53, -53, 0, -53, 0, 0, -14, 0, 0, -53, -53,
         // State 68
-        0, 0, 0, -27, -27, 0, 0, 0, -27, -27, -27, 0, 0, -27, 0, 0, -27, -27,
+        0, 0, 0, 22, -6, 0, 0, 0, 0, -6, 0, -6, -6, -6, 0, -6, 0, 0, 0, 0, 0, -6, -6,
         // State 69
-        0, 0, 0, 0, 0, 0, -8, 0, -8, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, -52, -52, 0, 0, 0, 0, -52, 0, -52, -52, -52, 0, -52, 0, 0, -15, 0, 0, -52, -52,
         // State 70
-        0, 0, 0, 0, -18, 0, 0, 0, 0, -18, -18, 0, 0, 0, 0, 0, -18, -18,
+        -43, 0, 0, 0, -43, 0, 0, 0, 0, -43, 0, -43, -43, -43, 0, -43, 0, 0, 0, 0, 0, -43, -43,
         // State 71
-        0, 0, 0, 0, -14, 0, 0, 0, 0, -14, -14, 0, 0, 0, 0, 0, -14, -14,
+        0, 0, 0, 0, 0, -11, -11, 0, -11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         // State 72
-        0, 0, 0, 0, -15, 0, 0, 0, 0, -15, -15, 0, 0, 0, 0, 0, -15, -15,
+        0, 0, 0, 0, -29, 0, 0, 0, 0, -29, 0, -29, -29, -29, 0, -29, 0, 0, 0, 0, 0, -29, -29,
+        // State 73
+        0, 0, 0, 0, -28, 0, 0, 0, 0, -28, 0, -28, -28, -28, 0, -28, 0, 0, 0, 0, 0, -28, -28,
+        // State 74
+        0, 0, 0, -55, -55, 0, 0, 0, -55, -55, 0, -55, -55, -55, 0, -55, 0, 0, -55, 0, 0, -55, -55,
+        // State 75
+        0, 0, 0, 0, -22, 0, 0, 0, 0, -22, 0, -22, -22, -22, 0, -22, 0, 0, 0, 0, 0, -22, -22,
+        // State 76
+        0, 0, 0, 0, -20, 0, 0, 0, 0, -20, 0, -20, -20, -20, 0, -20, 0, 0, 0, 0, 0, -20, -20,
+        // State 77
+        0, 0, 0, 22, -5, 0, 0, 0, 0, -5, 0, -5, -5, -5, 0, -5, 0, 0, 0, 0, 0, -5, -5,
+        // State 78
+        0, 0, 0, 22, 0, 0, 0, 0, 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        // State 79
+        0, 0, 0, 0, 0, -45, -45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        // State 80
+        0, 0, 0, 0, -37, 0, -37, 0, 0, -37, 0, -37, -37, -37, 0, -37, 0, 0, 0, 0, 0, -37, -37,
+        // State 81
+        0, 0, 0, 0, -42, 0, 27, 0, 0, -42, 0, -42, -42, -42, 0, -42, 0, 0, 0, 0, 0, -42, -42,
+        // State 82
+        0, 0, 0, 0, -35, 0, -35, 0, 0, -35, 0, -35, -35, -35, 28, -35, 0, 0, 0, 0, 0, -35, -35,
+        // State 83
+        0, 0, 0, 0, -41, 0, 0, 0, 0, -41, 0, -41, -41, -41, 0, -41, 0, 0, 0, 0, 0, -41, -41,
+        // State 84
+        0, 0, 0, 0, -40, 0, 0, 0, 0, -40, 0, -40, -40, -40, 0, -40, 0, 0, 0, 0, 0, -40, -40,
+        // State 85
+        0, 0, 0, -34, -34, 0, 0, 0, -34, -34, 0, -34, -34, -34, 0, -34, 0, 0, 0, 0, 0, -34, -34,
+        // State 86
+        0, 0, 0, 0, 0, 0, 29, 0, 94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        // State 87
+        0, 0, 0, 0, 0, 0, -7, 0, -7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        // State 88
+        0, 0, 0, -32, -32, 0, 0, 0, -32, -32, 0, -32, -32, -32, 0, -32, 0, 0, -32, 0, 0, -32, -32,
+        // State 89
+        0, 0, 0, 0, -21, 0, 0, 0, 0, -21, 0, -21, -21, -21, 0, -21, 0, 0, 0, 0, 0, -21, -21,
+        // State 90
+        0, 0, 0, 0, -19, 0, 0, 0, 0, -19, 0, -19, -19, -19, 0, -19, 0, 0, 0, 0, 0, -19, -19,
+        // State 91
+        0, 0, 0, 0, -17, 0, 0, 0, 0, -17, 0, -17, -17, -17, 0, -17, 0, 0, 0, 30, 0, -17, -17,
+        // State 92
+        0, 0, 0, 0, -16, 0, 0, 0, 0, -16, 0, -16, -16, -16, 0, -16, 0, 0, -16, 0, 0, -16, -16,
+        // State 93
+        0, 0, 0, -31, -31, 0, 0, 0, -31, -31, 0, -31, -31, -31, 0, -31, 0, 0, -31, 0, 0, -31, -31,
+        // State 94
+        0, 0, 0, 0, -38, 0, -38, 0, 0, -38, 0, -38, -38, -38, 0, -38, 0, 0, 0, 0, 0, -38, -38,
+        // State 95
+        0, 0, 0, 0, -36, 0, -36, 0, 0, -36, 0, -36, -36, -36, 0, -36, 0, 0, 0, 0, 0, -36, -36,
+        // State 96
+        0, 0, 0, 0, 0, 0, -8, 0, -8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        // State 97
+        0, 0, 0, 0, -18, 0, 0, 0, 0, -18, 0, -18, -18, -18, 0, -18, 0, 0, 0, 0, 0, -18, -18,
+        // State 98
+        0, 0, 0, 0, -14, 0, 0, 0, 0, -14, 0, -14, -14, -14, 0, -14, 0, 0, 0, 0, 0, -14, -14,
+        // State 99
+        0, 0, 0, 0, -15, 0, 0, 0, 0, -15, 0, -15, -15, -15, 0, -15, 0, 0, 0, 0, 0, -15, -15,
     ];
     fn __action(state: i8, integer: usize) -> i8 {
-        __ACTION[(state as usize) * 18 + integer]
+        __ACTION[(state as usize) * 23 + integer]
     }
     const __EOF_ACTION: &[i8] = &[
         // State 0
-        -46,
+        -59,
         // State 1
-        -46,
+        -59,
         // State 2
-        -44,
+        -57,
         // State 3
-        -45,
+        -58,
         // State 4
         0,
         // State 5
-        -47,
+        -60,
         // State 6
         0,
         // State 7
@@ -238,181 +294,257 @@ mod __parse__Start {
         // State 21
         0,
         // State 22
-        -58,
+        0,
         // State 23
-        -3,
+        0,
         // State 24
-        -4,
+        0,
         // State 25
-        -51,
+        0,
         // State 26
-        -50,
+        0,
         // State 27
-        -49,
+        0,
         // State 28
         0,
         // State 29
         0,
         // State 30
-        0,
+        -73,
         // State 31
-        0,
+        -3,
         // State 32
-        -34,
+        -4,
         // State 33
-        -37,
+        -64,
         // State 34
-        0,
+        -63,
         // State 35
-        -48,
+        -62,
         // State 36
         0,
         // State 37
-        0,
+        -66,
         // State 38
-        0,
+        -65,
         // State 39
-        -41,
+        0,
         // State 40
-        -25,
+        0,
         // State 41
-        -24,
+        0,
         // State 42
-        -42,
+        0,
         // State 43
-        -23,
+        0,
         // State 44
-        -29,
+        -46,
         // State 45
-        -40,
+        -49,
         // State 46
-        -26,
+        0,
         // State 47
-        -57,
+        -61,
         // State 48
         0,
         // State 49
-        -41,
+        0,
         // State 50
-        -6,
+        0,
         // State 51
-        -40,
+        0,
         // State 52
-        -31,
+        0,
         // State 53
-        0,
+        -26,
         // State 54
-        -43,
+        -39,
         // State 55
-        -22,
-        // State 56
-        -20,
-        // State 57
-        -5,
-        // State 58
-        0,
-        // State 59
-        0,
-        // State 60
-        -30,
-        // State 61
-        0,
-        // State 62
-        0,
-        // State 63
-        -28,
-        // State 64
-        -21,
-        // State 65
-        -19,
-        // State 66
-        -17,
-        // State 67
-        -16,
-        // State 68
         -27,
-        // State 69
+        // State 56
+        -56,
+        // State 57
+        -53,
+        // State 58
+        -25,
+        // State 59
+        -24,
+        // State 60
+        -23,
+        // State 61
+        -33,
+        // State 62
+        -52,
+        // State 63
+        -54,
+        // State 64
+        -30,
+        // State 65
+        -72,
+        // State 66
         0,
+        // State 67
+        -53,
+        // State 68
+        -6,
+        // State 69
+        -52,
         // State 70
-        -18,
+        -43,
         // State 71
-        -14,
+        0,
         // State 72
+        -29,
+        // State 73
+        -28,
+        // State 74
+        -55,
+        // State 75
+        -22,
+        // State 76
+        -20,
+        // State 77
+        -5,
+        // State 78
+        0,
+        // State 79
+        0,
+        // State 80
+        -37,
+        // State 81
+        -42,
+        // State 82
+        -35,
+        // State 83
+        -41,
+        // State 84
+        -40,
+        // State 85
+        -34,
+        // State 86
+        0,
+        // State 87
+        0,
+        // State 88
+        -32,
+        // State 89
+        -21,
+        // State 90
+        -19,
+        // State 91
+        -17,
+        // State 92
+        -16,
+        // State 93
+        -31,
+        // State 94
+        -38,
+        // State 95
+        -36,
+        // State 96
+        0,
+        // State 97
+        -18,
+        // State 98
+        -14,
+        // State 99
         -15,
     ];
     fn __goto(state: i8, nt: usize) -> i8 {
         match nt {
             1 => match state {
-                5 => 35,
+                5 => 47,
                 _ => 1,
             },
-            2 => 25,
-            3 => 61,
+            2 => 33,
+            3 => 86,
             5 => match state {
-                14 => 59,
-                16 => 62,
-                20 => 69,
-                _ => 36,
-            },
-            6 => match state {
-                21 => 70,
+                18 => 79,
+                22 => 87,
+                28 => 96,
                 _ => 48,
             },
-            7 => 26,
-            8 => 27,
+            6 => match state {
+                29 => 97,
+                _ => 66,
+            },
+            7 => 34,
+            8 => 35,
             9 => match state {
-                8 => 49,
-                21 => 71,
+                2..=3 => 36,
+                6 | 18 | 22 | 28 => 49,
+                7 => 52,
+                8 => 54,
+                _ => 56,
+            },
+            10 => 37,
+            11 => match state {
+                11 => 67,
+                29 => 98,
+                _ => 57,
+            },
+            12 => match state {
+                11 => 68,
+                16 => 77,
+                17 => 78,
+                _ => 58,
+            },
+            13 => match state {
+                26 => 94,
+                _ => 80,
+            },
+            14 => 81,
+            15 => 38,
+            16 => match state {
+                10 => 59,
+                13 => 72,
                 _ => 39,
             },
-            10 => match state {
-                8 => 50,
-                12 => 57,
-                13 => 58,
-                _ => 40,
-            },
-            11 => match state {
-                7 => 41,
-                _ => 28,
-            },
-            12 => 37,
-            13 => match state {
-                2..=3 => 4,
-                10 => 17,
-                11 => 18,
-                7..=8 | 12..=13 | 15 | 21 => 42,
-                19 => 66,
-                _ => 9,
-            },
-            15 => match state {
-                8 => 12,
-                2..=3 => 29,
-                4 => 34,
-                7 => 43,
-                9 => 53,
-                10 => 55,
-                11 => 56,
-                17 => 64,
-                18 => 65,
-                _ => 38,
-            },
-            17 => match state {
-                15 => 60,
-                _ => 44,
-            },
+            17 => 50,
             18 => match state {
-                8 => 51,
-                21 => 72,
-                _ => 45,
+                2..=3 => 4,
+                6 | 18 | 22 | 28 => 12,
+                14 => 23,
+                15 => 24,
+                9 => 55,
+                19 | 26 => 82,
+                20 => 84,
+                27 => 95,
+                _ => 53,
             },
-            19 => 22,
             20 => match state {
+                11 => 16,
+                2..=3 => 40,
+                4 => 46,
+                10 => 60,
+                12 => 71,
+                14 => 75,
+                15 => 76,
+                23 => 89,
+                24 => 90,
+                _ => 51,
+            },
+            22 => match state {
+                21 => 85,
+                _ => 61,
+            },
+            23 => match state {
+                11 => 69,
+                29 => 99,
+                _ => 62,
+            },
+            24 => match state {
+                25 => 91,
+                _ => 63,
+            },
+            25 => 30,
+            26 => match state {
                 1 => 3,
                 _ => 2,
             },
-            21 => 5,
-            22 => 30,
-            23 => 46,
+            27 => 5,
+            28 => 41,
+            29 => 64,
             _ => 0,
         }
     }
@@ -428,6 +560,11 @@ mod __parse__Start {
         r###""(""###,
         r###"")""###,
         r###""*""###,
+        r###"".""###,
+        r###""import""###,
+        r###""from""###,
+        r###""export""###,
+        r###""as""###,
         r###""\n""###,
         r###""q""###,
         r###""b""###,
@@ -503,7 +640,7 @@ mod __parse__Start {
 
         #[inline]
         fn error_action(&self, state: i8) -> i8 {
-            __action(state, 18 - 1)
+            __action(state, 23 - 1)
         }
 
         #[inline]
@@ -580,14 +717,19 @@ mod __parse__Start {
             Tok::Lpar if true => Some(7),
             Tok::Rpar if true => Some(8),
             Tok::Star if true => Some(9),
-            Tok::Newline if true => Some(10),
-            Tok::QKw if true => Some(11),
-            Tok::BKw if true => Some(12),
-            Tok::IfKw if true => Some(13),
-            Tok::ElseKw if true => Some(14),
-            Tok::UpperName(_) if true => Some(15),
-            Tok::Name(_) if true => Some(16),
-            Tok::Number(_) if true => Some(17),
+            Tok::Dot if true => Some(10),
+            Tok::ImportKw if true => Some(11),
+            Tok::FromKw if true => Some(12),
+            Tok::ExportKw if true => Some(13),
+            Tok::AsKw if true => Some(14),
+            Tok::Newline if true => Some(15),
+            Tok::QKw if true => Some(16),
+            Tok::BKw if true => Some(17),
+            Tok::IfKw if true => Some(18),
+            Tok::ElseKw if true => Some(19),
+            Tok::UpperName(_) if true => Some(20),
+            Tok::Name(_) if true => Some(21),
+            Tok::Number(_) if true => Some(22),
             _ => None,
         }
     }
@@ -600,8 +742,8 @@ mod __parse__Start {
     ) -> __Symbol<'input>
     {
         #[allow(clippy::manual_range_patterns)]match __token_index {
-            0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 => __Symbol::Variant0(__token),
-            15 | 16 | 17 => match __token {
+            0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 => __Symbol::Variant0(__token),
+            20 | 21 | 22 => match __token {
                 Tok::UpperName(__tok0) | Tok::Name(__tok0) | Tok::Number(__tok0) if true => __Symbol::Variant1(__tok0),
                 _ => unreachable!(),
             },
@@ -774,140 +916,140 @@ mod __parse__Start {
             }
             26 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 4,
+                    states_to_pop: 3,
                     nonterminal_produced: 9,
                 }
             }
             27 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 3,
-                    nonterminal_produced: 9,
+                    nonterminal_produced: 10,
                 }
             }
             28 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
+                    states_to_pop: 3,
                     nonterminal_produced: 10,
                 }
             }
             29 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 3,
-                    nonterminal_produced: 10,
+                    states_to_pop: 1,
+                    nonterminal_produced: 11,
                 }
             }
             30 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 3,
+                    states_to_pop: 4,
                     nonterminal_produced: 11,
                 }
             }
             31 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
-                    nonterminal_produced: 12,
+                    states_to_pop: 3,
+                    nonterminal_produced: 11,
                 }
             }
             32 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 3,
+                    states_to_pop: 1,
                     nonterminal_produced: 12,
                 }
             }
             33 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
-                    nonterminal_produced: 13,
+                    states_to_pop: 3,
+                    nonterminal_produced: 12,
                 }
             }
             34 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 1,
-                    nonterminal_produced: 14,
+                    nonterminal_produced: 13,
                 }
             }
             35 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 0,
-                    nonterminal_produced: 14,
+                    states_to_pop: 3,
+                    nonterminal_produced: 13,
                 }
             }
             36 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 1,
-                    nonterminal_produced: 15,
+                    nonterminal_produced: 14,
                 }
             }
             37 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
-                    nonterminal_produced: 16,
+                    states_to_pop: 3,
+                    nonterminal_produced: 14,
                 }
             }
             38 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 0,
-                    nonterminal_produced: 16,
+                    states_to_pop: 2,
+                    nonterminal_produced: 15,
                 }
             }
             39 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
-                    nonterminal_produced: 17,
+                    states_to_pop: 4,
+                    nonterminal_produced: 15,
                 }
             }
             40 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
-                    nonterminal_produced: 17,
+                    states_to_pop: 4,
+                    nonterminal_produced: 15,
                 }
             }
             41 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
-                    nonterminal_produced: 18,
+                    states_to_pop: 4,
+                    nonterminal_produced: 15,
                 }
             }
             42 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 2,
-                    nonterminal_produced: 18,
+                    states_to_pop: 3,
+                    nonterminal_produced: 16,
                 }
             }
             43 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 1,
-                    nonterminal_produced: 19,
+                    nonterminal_produced: 17,
                 }
             }
             44 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 2,
-                    nonterminal_produced: 19,
+                    states_to_pop: 3,
+                    nonterminal_produced: 17,
                 }
             }
             45 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 0,
-                    nonterminal_produced: 20,
+                    states_to_pop: 1,
+                    nonterminal_produced: 18,
                 }
             }
             46 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 2,
-                    nonterminal_produced: 20,
+                    states_to_pop: 1,
+                    nonterminal_produced: 19,
                 }
             }
             47 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 3,
-                    nonterminal_produced: 20,
+                    states_to_pop: 0,
+                    nonterminal_produced: 19,
                 }
             }
             48 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 1,
-                    nonterminal_produced: 21,
+                    nonterminal_produced: 20,
                 }
             }
             49 => {
@@ -918,13 +1060,13 @@ mod __parse__Start {
             }
             50 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
+                    states_to_pop: 0,
                     nonterminal_produced: 21,
                 }
             }
             51 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 2,
+                    states_to_pop: 1,
                     nonterminal_produced: 22,
                 }
             }
@@ -937,28 +1079,118 @@ mod __parse__Start {
             53 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 1,
-                    nonterminal_produced: 22,
+                    nonterminal_produced: 23,
                 }
             }
             54 => {
                 __state_machine::SimulatedReduce::Reduce {
-                    states_to_pop: 1,
-                    nonterminal_produced: 22,
+                    states_to_pop: 2,
+                    nonterminal_produced: 23,
                 }
             }
             55 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 1,
-                    nonterminal_produced: 22,
+                    nonterminal_produced: 24,
                 }
             }
             56 => {
                 __state_machine::SimulatedReduce::Reduce {
                     states_to_pop: 1,
-                    nonterminal_produced: 23,
+                    nonterminal_produced: 25,
                 }
             }
-            57 => __state_machine::SimulatedReduce::Accept,
+            57 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 2,
+                    nonterminal_produced: 25,
+                }
+            }
+            58 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 0,
+                    nonterminal_produced: 26,
+                }
+            }
+            59 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 2,
+                    nonterminal_produced: 26,
+                }
+            }
+            60 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 3,
+                    nonterminal_produced: 26,
+                }
+            }
+            61 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 27,
+                }
+            }
+            62 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 27,
+                }
+            }
+            63 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 27,
+                }
+            }
+            64 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 27,
+                }
+            }
+            65 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 27,
+                }
+            }
+            66 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 2,
+                    nonterminal_produced: 28,
+                }
+            }
+            67 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 28,
+                }
+            }
+            68 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 28,
+                }
+            }
+            69 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 28,
+                }
+            }
+            70 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 28,
+                }
+            }
+            71 => {
+                __state_machine::SimulatedReduce::Reduce {
+                    states_to_pop: 1,
+                    nonterminal_produced: 29,
+                }
+            }
+            72 => __state_machine::SimulatedReduce::Accept,
             _ => panic!("invalid reduction index {__reduce_index}",)
         }
     }
@@ -1210,8 +1442,53 @@ mod __parse__Start {
                 __reduce56(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
             }
             57 => {
+                __reduce57(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            58 => {
+                __reduce58(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            59 => {
+                __reduce59(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            60 => {
+                __reduce60(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            61 => {
+                __reduce61(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            62 => {
+                __reduce62(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            63 => {
+                __reduce63(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            64 => {
+                __reduce64(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            65 => {
+                __reduce65(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            66 => {
+                __reduce66(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            67 => {
+                __reduce67(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            68 => {
+                __reduce68(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            69 => {
+                __reduce69(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            70 => {
+                __reduce70(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            71 => {
+                __reduce71(__lookahead_start, __symbols, core::marker::PhantomData::<(&())>)
+            }
+            72 => {
                 // __Start = Start => ActionFn(0);
-                let __sym0 = __pop_Variant13(__symbols);
+                let __sym0 = __pop_Variant15(__symbols);
                 let __start = __sym0.0;
                 let __end = __sym0.2;
                 let __nt = super::__action0::<>(__sym0);
@@ -1230,6 +1507,17 @@ mod __parse__Start {
     fn __symbol_type_mismatch() -> ! {
         panic!("symbol type mismatch")
     }
+    fn __pop_Variant10<
+      'input,
+    >(
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
+    ) -> (usize, (String, Option<String>), usize)
+     {
+        match __symbols.pop() {
+            Some((__l, __Symbol::Variant10(__v), __r)) => (__l, __v, __r),
+            _ => __symbol_type_mismatch()
+        }
+    }
     fn __pop_Variant6<
       'input,
     >(
@@ -1241,14 +1529,25 @@ mod __parse__Start {
             _ => __symbol_type_mismatch()
         }
     }
-    fn __pop_Variant11<
+    fn __pop_Variant13<
       'input,
     >(
         __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
     ) -> (usize, Num, usize)
      {
         match __symbols.pop() {
-            Some((__l, __Symbol::Variant11(__v), __r)) => (__l, __v, __r),
+            Some((__l, __Symbol::Variant13(__v), __r)) => (__l, __v, __r),
+            _ => __symbol_type_mismatch()
+        }
+    }
+    fn __pop_Variant14<
+      'input,
+    >(
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
+    ) -> (usize, Option<Num>, usize)
+     {
+        match __symbols.pop() {
+            Some((__l, __Symbol::Variant14(__v), __r)) => (__l, __v, __r),
             _ => __symbol_type_mismatch()
         }
     }
@@ -1256,21 +1555,10 @@ mod __parse__Start {
       'input,
     >(
         __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
-    ) -> (usize, Option<Num>, usize)
-     {
-        match __symbols.pop() {
-            Some((__l, __Symbol::Variant12(__v), __r)) => (__l, __v, __r),
-            _ => __symbol_type_mismatch()
-        }
-    }
-    fn __pop_Variant10<
-      'input,
-    >(
-        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
     ) -> (usize, Option<String>, usize)
      {
         match __symbols.pop() {
-            Some((__l, __Symbol::Variant10(__v), __r)) => (__l, __v, __r),
+            Some((__l, __Symbol::Variant12(__v), __r)) => (__l, __v, __r),
             _ => __symbol_type_mismatch()
         }
     }
@@ -1285,14 +1573,14 @@ mod __parse__Start {
             _ => __symbol_type_mismatch()
         }
     }
-    fn __pop_Variant8<
+    fn __pop_Variant9<
       'input,
     >(
         __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
     ) -> (usize, Part, usize)
      {
         match __symbols.pop() {
-            Some((__l, __Symbol::Variant8(__v), __r)) => (__l, __v, __r),
+            Some((__l, __Symbol::Variant9(__v), __r)) => (__l, __v, __r),
             _ => __symbol_type_mismatch()
         }
     }
@@ -1307,25 +1595,25 @@ mod __parse__Start {
             _ => __symbol_type_mismatch()
         }
     }
-    fn __pop_Variant9<
+    fn __pop_Variant8<
       'input,
     >(
         __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
     ) -> (usize, String, usize)
      {
         match __symbols.pop() {
-            Some((__l, __Symbol::Variant9(__v), __r)) => (__l, __v, __r),
+            Some((__l, __Symbol::Variant8(__v), __r)) => (__l, __v, __r),
             _ => __symbol_type_mismatch()
         }
     }
-    fn __pop_Variant14<
+    fn __pop_Variant16<
       'input,
     >(
         __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
     ) -> (usize, Target, usize)
      {
         match __symbols.pop() {
-            Some((__l, __Symbol::Variant14(__v), __r)) => (__l, __v, __r),
+            Some((__l, __Symbol::Variant16(__v), __r)) => (__l, __v, __r),
             _ => __symbol_type_mismatch()
         }
     }
@@ -1337,6 +1625,17 @@ mod __parse__Start {
      {
         match __symbols.pop() {
             Some((__l, __Symbol::Variant0(__v), __r)) => (__l, __v, __r),
+            _ => __symbol_type_mismatch()
+        }
+    }
+    fn __pop_Variant11<
+      'input,
+    >(
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
+    ) -> (usize, Vec<(String, Option<String>)>, usize)
+     {
+        match __symbols.pop() {
+            Some((__l, __Symbol::Variant11(__v), __r)) => (__l, __v, __r),
             _ => __symbol_type_mismatch()
         }
     }
@@ -1362,14 +1661,14 @@ mod __parse__Start {
             _ => __symbol_type_mismatch()
         }
     }
-    fn __pop_Variant13<
+    fn __pop_Variant15<
       'input,
     >(
         __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>
     ) -> (usize, Vec<Statement>, usize)
      {
         match __symbols.pop() {
-            Some((__l, __Symbol::Variant13(__v), __r)) => (__l, __v, __r),
+            Some((__l, __Symbol::Variant15(__v), __r)) => (__l, __v, __r),
             _ => __symbol_type_mismatch()
         }
     }
@@ -1403,10 +1702,10 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // "\n"* =  => ActionFn(48);
+        // "\n"* =  => ActionFn(63);
         let __start = __lookahead_start.cloned().or_else(|| __symbols.last().map(|s| s.2)).unwrap_or_default();
         let __end = __start;
-        let __nt = super::__action48::<>(&__start, &__end);
+        let __nt = super::__action63::<>(&__start, &__end);
         __symbols.push((__start, __Symbol::Variant2(__nt), __end));
         (0, 0)
     }
@@ -1418,11 +1717,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // "\n"* = "\n"+ => ActionFn(49);
+        // "\n"* = "\n"+ => ActionFn(64);
         let __sym0 = __pop_Variant2(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action49::<>(__sym0);
+        let __nt = super::__action64::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant2(__nt), __end));
         (1, 0)
     }
@@ -1434,11 +1733,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // "\n"+ = "\n" => ActionFn(50);
+        // "\n"+ = "\n" => ActionFn(65);
         let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action50::<>(__sym0);
+        let __nt = super::__action65::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant2(__nt), __end));
         (1, 1)
     }
@@ -1450,13 +1749,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // "\n"+ = "\n"+, "\n" => ActionFn(51);
+        // "\n"+ = "\n"+, "\n" => ActionFn(66);
         assert!(__symbols.len() >= 2);
         let __sym1 = __pop_Variant0(__symbols);
         let __sym0 = __pop_Variant2(__symbols);
         let __start = __sym0.0;
         let __end = __sym1.2;
-        let __nt = super::__action51::<>(__sym0, __sym1);
+        let __nt = super::__action66::<>(__sym0, __sym1);
         __symbols.push((__start, __Symbol::Variant2(__nt), __end));
         (2, 1)
     }
@@ -1468,15 +1767,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Action = Target, "->", Number, GatePip => ActionFn(62);
+        // Action = Target, "->", Number, GatePip => ActionFn(77);
         assert!(__symbols.len() >= 4);
         let __sym3 = __pop_Variant7(__symbols);
-        let __sym2 = __pop_Variant11(__symbols);
+        let __sym2 = __pop_Variant13(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant14(__symbols);
+        let __sym0 = __pop_Variant16(__symbols);
         let __start = __sym0.0;
         let __end = __sym3.2;
-        let __nt = super::__action62::<>(__sym0, __sym1, __sym2, __sym3);
+        let __nt = super::__action77::<>(__sym0, __sym1, __sym2, __sym3);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (4, 2)
     }
@@ -1488,14 +1787,14 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Action = Target, "->", GatePip => ActionFn(63);
+        // Action = Target, "->", GatePip => ActionFn(78);
         assert!(__symbols.len() >= 3);
         let __sym2 = __pop_Variant7(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant14(__symbols);
+        let __sym0 = __pop_Variant16(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action63::<>(__sym0, __sym1, __sym2);
+        let __nt = super::__action78::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (3, 2)
     }
@@ -1507,11 +1806,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Args = Atom => ActionFn(31);
+        // Args = Atom => ActionFn(46);
         let __sym0 = __pop_Variant6(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action31::<>(__sym0);
+        let __nt = super::__action46::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant4(__nt), __end));
         (1, 3)
     }
@@ -1523,14 +1822,14 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Args = Args, ",", Atom => ActionFn(32);
+        // Args = Args, ",", Atom => ActionFn(47);
         assert!(__symbols.len() >= 3);
         let __sym2 = __pop_Variant6(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
         let __sym0 = __pop_Variant4(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action32::<>(__sym0, __sym1, __sym2);
+        let __nt = super::__action47::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant4(__nt), __end));
         (3, 3)
     }
@@ -1542,11 +1841,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Args? = Args => ActionFn(42);
+        // Args? = Args => ActionFn(57);
         let __sym0 = __pop_Variant4(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action42::<>(__sym0);
+        let __nt = super::__action57::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant5(__nt), __end));
         (1, 4)
     }
@@ -1558,10 +1857,10 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Args? =  => ActionFn(43);
+        // Args? =  => ActionFn(58);
         let __start = __lookahead_start.cloned().or_else(|| __symbols.last().map(|s| s.2)).unwrap_or_default();
         let __end = __start;
-        let __nt = super::__action43::<>(&__start, &__end);
+        let __nt = super::__action58::<>(&__start, &__end);
         __symbols.push((__start, __Symbol::Variant5(__nt), __end));
         (0, 4)
     }
@@ -1573,13 +1872,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Atom = Name, Number => ActionFn(33);
+        // Atom = Name, Number => ActionFn(48);
         assert!(__symbols.len() >= 2);
-        let __sym1 = __pop_Variant11(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym1 = __pop_Variant13(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym1.2;
-        let __nt = super::__action33::<>(__sym0, __sym1);
+        let __nt = super::__action48::<>(__sym0, __sym1);
         __symbols.push((__start, __Symbol::Variant6(__nt), __end));
         (2, 5)
     }
@@ -1591,11 +1890,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Atom = Name => ActionFn(34);
-        let __sym0 = __pop_Variant9(__symbols);
+        // Atom = Dotted => ActionFn(49);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action34::<>(__sym0);
+        let __nt = super::__action49::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant6(__nt), __end));
         (1, 5)
     }
@@ -1607,11 +1906,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Atom = Number => ActionFn(35);
-        let __sym0 = __pop_Variant11(__symbols);
+        // Atom = Number => ActionFn(50);
+        let __sym0 = __pop_Variant13(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action35::<>(__sym0);
+        let __nt = super::__action50::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant6(__nt), __end));
         (1, 5)
     }
@@ -1623,11 +1922,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // CondPip = Gate => ActionFn(15);
-        let __sym0 = __pop_Variant8(__symbols);
+        // CondPip = Gate => ActionFn(30);
+        let __sym0 = __pop_Variant9(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action15::<>(__sym0);
+        let __nt = super::__action30::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant7(__nt), __end));
         (1, 6)
     }
@@ -1639,11 +1938,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // CondPip = PipeByName => ActionFn(16);
-        let __sym0 = __pop_Variant8(__symbols);
+        // CondPip = PipeByName => ActionFn(31);
+        let __sym0 = __pop_Variant9(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action16::<>(__sym0);
+        let __nt = super::__action31::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant7(__nt), __end));
         (1, 6)
     }
@@ -1655,14 +1954,14 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // CondPip = "(", GatePip, ")" => ActionFn(17);
+        // CondPip = "(", GatePip, ")" => ActionFn(32);
         assert!(__symbols.len() >= 3);
         let __sym2 = __pop_Variant0(__symbols);
         let __sym1 = __pop_Variant7(__symbols);
         let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action17::<>(__sym0, __sym1, __sym2);
+        let __nt = super::__action32::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant7(__nt), __end));
         (3, 6)
     }
@@ -1674,16 +1973,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Conditional = Target, "->", CondPip, "if", Name => ActionFn(13);
+        // Conditional = Target, "->", CondPip, "if", Ref => ActionFn(28);
         assert!(__symbols.len() >= 5);
-        let __sym4 = __pop_Variant9(__symbols);
+        let __sym4 = __pop_Variant8(__symbols);
         let __sym3 = __pop_Variant0(__symbols);
         let __sym2 = __pop_Variant7(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant14(__symbols);
+        let __sym0 = __pop_Variant16(__symbols);
         let __start = __sym0.0;
         let __end = __sym4.2;
-        let __nt = super::__action13::<>(__sym0, __sym1, __sym2, __sym3, __sym4);
+        let __nt = super::__action28::<>(__sym0, __sym1, __sym2, __sym3, __sym4);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (5, 7)
     }
@@ -1695,18 +1994,18 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Conditional = Target, "->", CondPip, "if", Name, "else", CondPip => ActionFn(14);
+        // Conditional = Target, "->", CondPip, "if", Ref, "else", CondPip => ActionFn(29);
         assert!(__symbols.len() >= 7);
         let __sym6 = __pop_Variant7(__symbols);
         let __sym5 = __pop_Variant0(__symbols);
-        let __sym4 = __pop_Variant9(__symbols);
+        let __sym4 = __pop_Variant8(__symbols);
         let __sym3 = __pop_Variant0(__symbols);
         let __sym2 = __pop_Variant7(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant14(__symbols);
+        let __sym0 = __pop_Variant16(__symbols);
         let __start = __sym0.0;
         let __end = __sym6.2;
-        let __nt = super::__action14::<>(__sym0, __sym1, __sym2, __sym3, __sym4, __sym5, __sym6);
+        let __nt = super::__action29::<>(__sym0, __sym1, __sym2, __sym3, __sym4, __sym5, __sym6);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (7, 7)
     }
@@ -1718,16 +2017,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Declaration = Name, ":", "q", Name, Number => ActionFn(58);
+        // Declaration = Name, ":", "q", Name, Number => ActionFn(73);
         assert!(__symbols.len() >= 5);
-        let __sym4 = __pop_Variant11(__symbols);
-        let __sym3 = __pop_Variant9(__symbols);
+        let __sym4 = __pop_Variant13(__symbols);
+        let __sym3 = __pop_Variant8(__symbols);
         let __sym2 = __pop_Variant0(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym4.2;
-        let __nt = super::__action58::<>(__sym0, __sym1, __sym2, __sym3, __sym4);
+        let __nt = super::__action73::<>(__sym0, __sym1, __sym2, __sym3, __sym4);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (5, 8)
     }
@@ -1739,15 +2038,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Declaration = Name, ":", "q", Number => ActionFn(59);
+        // Declaration = Name, ":", "q", Number => ActionFn(74);
         assert!(__symbols.len() >= 4);
-        let __sym3 = __pop_Variant11(__symbols);
+        let __sym3 = __pop_Variant13(__symbols);
         let __sym2 = __pop_Variant0(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym3.2;
-        let __nt = super::__action59::<>(__sym0, __sym1, __sym2, __sym3);
+        let __nt = super::__action74::<>(__sym0, __sym1, __sym2, __sym3);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (4, 8)
     }
@@ -1759,16 +2058,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Declaration = Name, ":", "b", Name, Number => ActionFn(60);
+        // Declaration = Name, ":", "b", Name, Number => ActionFn(75);
         assert!(__symbols.len() >= 5);
-        let __sym4 = __pop_Variant11(__symbols);
-        let __sym3 = __pop_Variant9(__symbols);
+        let __sym4 = __pop_Variant13(__symbols);
+        let __sym3 = __pop_Variant8(__symbols);
         let __sym2 = __pop_Variant0(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym4.2;
-        let __nt = super::__action60::<>(__sym0, __sym1, __sym2, __sym3, __sym4);
+        let __nt = super::__action75::<>(__sym0, __sym1, __sym2, __sym3, __sym4);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (5, 8)
     }
@@ -1780,15 +2079,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Declaration = Name, ":", "b", Number => ActionFn(61);
+        // Declaration = Name, ":", "b", Number => ActionFn(76);
         assert!(__symbols.len() >= 4);
-        let __sym3 = __pop_Variant11(__symbols);
+        let __sym3 = __pop_Variant13(__symbols);
         let __sym2 = __pop_Variant0(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym3.2;
-        let __nt = super::__action61::<>(__sym0, __sym1, __sym2, __sym3);
+        let __nt = super::__action76::<>(__sym0, __sym1, __sym2, __sym3);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (4, 8)
     }
@@ -1800,14 +2099,14 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Declaration = Name, ":", Number => ActionFn(9);
+        // Declaration = Name, ":", Number => ActionFn(24);
         assert!(__symbols.len() >= 3);
-        let __sym2 = __pop_Variant11(__symbols);
+        let __sym2 = __pop_Variant13(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action9::<>(__sym0, __sym1, __sym2);
+        let __nt = super::__action24::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (3, 8)
     }
@@ -1819,14 +2118,14 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Declaration = Name, ":", List => ActionFn(10);
+        // Declaration = Name, ":", List => ActionFn(25);
         assert!(__symbols.len() >= 3);
         let __sym2 = __pop_Variant4(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action10::<>(__sym0, __sym1, __sym2);
+        let __nt = super::__action25::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (3, 8)
     }
@@ -1838,14 +2137,14 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Declaration = Name, ":", GatePip => ActionFn(11);
+        // Declaration = Name, ":", GatePip => ActionFn(26);
         assert!(__symbols.len() >= 3);
         let __sym2 = __pop_Variant7(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action11::<>(__sym0, __sym1, __sym2);
+        let __nt = super::__action26::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
         (3, 8)
     }
@@ -1857,11 +2156,11 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Gate = UpperName => ActionFn(29);
-        let __sym0 = __pop_Variant9(__symbols);
+        // Dotted = Name => ActionFn(19);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action29::<>(__sym0);
+        let __nt = super::__action19::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant8(__nt), __end));
         (1, 9)
     }
@@ -1873,17 +2172,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Gate = UpperName, "(", Args, ")" => ActionFn(56);
-        assert!(__symbols.len() >= 4);
-        let __sym3 = __pop_Variant0(__symbols);
-        let __sym2 = __pop_Variant4(__symbols);
+        // Dotted = Dotted, ".", Name => ActionFn(20);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant8(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
-        let __end = __sym3.2;
-        let __nt = super::__action56::<>(__sym0, __sym1, __sym2, __sym3);
+        let __end = __sym2.2;
+        let __nt = super::__action20::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant8(__nt), __end));
-        (4, 9)
+        (3, 9)
     }
     fn __reduce27<
         'input,
@@ -1893,16 +2191,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Gate = UpperName, "(", ")" => ActionFn(57);
+        // ExportStmt = "export", ":", "*" => ActionFn(17);
         assert!(__symbols.len() >= 3);
         let __sym2 = __pop_Variant0(__symbols);
         let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action57::<>(__sym0, __sym1, __sym2);
-        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
-        (3, 9)
+        let __nt = super::__action17::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (3, 10)
     }
     fn __reduce28<
         'input,
@@ -1912,13 +2210,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // GatePip = Part => ActionFn(23);
-        let __sym0 = __pop_Variant8(__symbols);
+        // ExportStmt = "export", ":", List => ActionFn(18);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant4(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
+        let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
-        let __end = __sym0.2;
-        let __nt = super::__action23::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant7(__nt), __end));
-        (1, 10)
+        let __end = __sym2.2;
+        let __nt = super::__action18::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (3, 10)
     }
     fn __reduce29<
         'input,
@@ -1928,16 +2229,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // GatePip = GatePip, "|", Part => ActionFn(24);
-        assert!(__symbols.len() >= 3);
-        let __sym2 = __pop_Variant8(__symbols);
-        let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant7(__symbols);
+        // Gate = UpperName => ActionFn(44);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
-        let __end = __sym2.2;
-        let __nt = super::__action24::<>(__sym0, __sym1, __sym2);
-        __symbols.push((__start, __Symbol::Variant7(__nt), __end));
-        (3, 10)
+        let __end = __sym0.2;
+        let __nt = super::__action44::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
+        (1, 11)
     }
     fn __reduce30<
         'input,
@@ -1947,16 +2245,17 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // List = "[", ListItems, "]" => ActionFn(36);
-        assert!(__symbols.len() >= 3);
-        let __sym2 = __pop_Variant0(__symbols);
-        let __sym1 = __pop_Variant4(__symbols);
-        let __sym0 = __pop_Variant0(__symbols);
+        // Gate = UpperName, "(", Args, ")" => ActionFn(71);
+        assert!(__symbols.len() >= 4);
+        let __sym3 = __pop_Variant0(__symbols);
+        let __sym2 = __pop_Variant4(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
-        let __end = __sym2.2;
-        let __nt = super::__action36::<>(__sym0, __sym1, __sym2);
-        __symbols.push((__start, __Symbol::Variant4(__nt), __end));
-        (3, 11)
+        let __end = __sym3.2;
+        let __nt = super::__action71::<>(__sym0, __sym1, __sym2, __sym3);
+        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
+        (4, 11)
     }
     fn __reduce31<
         'input,
@@ -1966,13 +2265,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // ListItems = Atom => ActionFn(37);
-        let __sym0 = __pop_Variant6(__symbols);
+        // Gate = UpperName, "(", ")" => ActionFn(72);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant0(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
-        let __end = __sym0.2;
-        let __nt = super::__action37::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant4(__nt), __end));
-        (1, 12)
+        let __end = __sym2.2;
+        let __nt = super::__action72::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
+        (3, 11)
     }
     fn __reduce32<
         'input,
@@ -1982,16 +2284,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // ListItems = ListItems, ",", Atom => ActionFn(38);
-        assert!(__symbols.len() >= 3);
-        let __sym2 = __pop_Variant6(__symbols);
-        let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant4(__symbols);
+        // GatePip = Part => ActionFn(38);
+        let __sym0 = __pop_Variant9(__symbols);
         let __start = __sym0.0;
-        let __end = __sym2.2;
-        let __nt = super::__action38::<>(__sym0, __sym1, __sym2);
-        __symbols.push((__start, __Symbol::Variant4(__nt), __end));
-        (3, 12)
+        let __end = __sym0.2;
+        let __nt = super::__action38::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant7(__nt), __end));
+        (1, 12)
     }
     fn __reduce33<
         'input,
@@ -2001,13 +2300,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Name = r#"[a-z][a-zA-Z0-9_]*"# => ActionFn(39);
-        let __sym0 = __pop_Variant1(__symbols);
+        // GatePip = GatePip, "|", Part => ActionFn(39);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant9(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
+        let __sym0 = __pop_Variant7(__symbols);
         let __start = __sym0.0;
-        let __end = __sym0.2;
-        let __nt = super::__action39::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
-        (1, 13)
+        let __end = __sym2.2;
+        let __nt = super::__action39::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant7(__nt), __end));
+        (3, 12)
     }
     fn __reduce34<
         'input,
@@ -2017,13 +2319,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Name? = Name => ActionFn(46);
-        let __sym0 = __pop_Variant9(__symbols);
+        // ImportItem = Name => ActionFn(15);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action46::<>(__sym0);
+        let __nt = super::__action15::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant10(__nt), __end));
-        (1, 14)
+        (1, 13)
     }
     fn __reduce35<
         'input,
@@ -2033,12 +2335,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Name? =  => ActionFn(47);
-        let __start = __lookahead_start.cloned().or_else(|| __symbols.last().map(|s| s.2)).unwrap_or_default();
-        let __end = __start;
-        let __nt = super::__action47::<>(&__start, &__end);
+        // ImportItem = Name, "as", Name => ActionFn(16);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant8(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym2.2;
+        let __nt = super::__action16::<>(__sym0, __sym1, __sym2);
         __symbols.push((__start, __Symbol::Variant10(__nt), __end));
-        (0, 14)
+        (3, 13)
     }
     fn __reduce36<
         'input,
@@ -2048,13 +2354,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Number = r#"\\d+(\\.\\d+)?"# => ActionFn(41);
-        let __sym0 = __pop_Variant1(__symbols);
+        // ImportItems = ImportItem => ActionFn(13);
+        let __sym0 = __pop_Variant10(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action41::<>(__sym0);
+        let __nt = super::__action13::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant11(__nt), __end));
-        (1, 15)
+        (1, 14)
     }
     fn __reduce37<
         'input,
@@ -2064,13 +2370,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Number? = Number => ActionFn(44);
+        // ImportItems = ImportItems, ",", ImportItem => ActionFn(14);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant10(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
         let __sym0 = __pop_Variant11(__symbols);
         let __start = __sym0.0;
-        let __end = __sym0.2;
-        let __nt = super::__action44::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant12(__nt), __end));
-        (1, 16)
+        let __end = __sym2.2;
+        let __nt = super::__action14::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant11(__nt), __end));
+        (3, 14)
     }
     fn __reduce38<
         'input,
@@ -2080,12 +2389,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Number? =  => ActionFn(45);
-        let __start = __lookahead_start.cloned().or_else(|| __symbols.last().map(|s| s.2)).unwrap_or_default();
-        let __end = __start;
-        let __nt = super::__action45::<>(&__start, &__end);
-        __symbols.push((__start, __Symbol::Variant12(__nt), __end));
-        (0, 16)
+        // ImportStmt = "import", Dotted => ActionFn(9);
+        assert!(__symbols.len() >= 2);
+        let __sym1 = __pop_Variant8(__symbols);
+        let __sym0 = __pop_Variant0(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym1.2;
+        let __nt = super::__action9::<>(__sym0, __sym1);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (2, 15)
     }
     fn __reduce39<
         'input,
@@ -2095,13 +2407,17 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Part = PipeByName => ActionFn(25);
-        let __sym0 = __pop_Variant8(__symbols);
+        // ImportStmt = "import", Dotted, "as", Name => ActionFn(10);
+        assert!(__symbols.len() >= 4);
+        let __sym3 = __pop_Variant8(__symbols);
+        let __sym2 = __pop_Variant0(__symbols);
+        let __sym1 = __pop_Variant8(__symbols);
+        let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
-        let __end = __sym0.2;
-        let __nt = super::__action25::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
-        (1, 17)
+        let __end = __sym3.2;
+        let __nt = super::__action10::<>(__sym0, __sym1, __sym2, __sym3);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (4, 15)
     }
     fn __reduce40<
         'input,
@@ -2111,13 +2427,17 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Part = Gate => ActionFn(26);
-        let __sym0 = __pop_Variant8(__symbols);
+        // ImportStmt = "from", Dotted, "import", "*" => ActionFn(11);
+        assert!(__symbols.len() >= 4);
+        let __sym3 = __pop_Variant0(__symbols);
+        let __sym2 = __pop_Variant0(__symbols);
+        let __sym1 = __pop_Variant8(__symbols);
+        let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
-        let __end = __sym0.2;
-        let __nt = super::__action26::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
-        (1, 17)
+        let __end = __sym3.2;
+        let __nt = super::__action11::<>(__sym0, __sym1, __sym2, __sym3);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (4, 15)
     }
     fn __reduce41<
         'input,
@@ -2127,13 +2447,17 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // PipeByName = Name => ActionFn(27);
-        let __sym0 = __pop_Variant9(__symbols);
+        // ImportStmt = "from", Dotted, "import", ImportItems => ActionFn(12);
+        assert!(__symbols.len() >= 4);
+        let __sym3 = __pop_Variant11(__symbols);
+        let __sym2 = __pop_Variant0(__symbols);
+        let __sym1 = __pop_Variant8(__symbols);
+        let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
-        let __end = __sym0.2;
-        let __nt = super::__action27::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
-        (1, 18)
+        let __end = __sym3.2;
+        let __nt = super::__action12::<>(__sym0, __sym1, __sym2, __sym3);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (4, 15)
     }
     fn __reduce42<
         'input,
@@ -2143,15 +2467,16 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // PipeByName = Name, "<-" => ActionFn(28);
-        assert!(__symbols.len() >= 2);
-        let __sym1 = __pop_Variant0(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        // List = "[", ListItems, "]" => ActionFn(51);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant0(__symbols);
+        let __sym1 = __pop_Variant4(__symbols);
+        let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
-        let __end = __sym1.2;
-        let __nt = super::__action28::<>(__sym0, __sym1);
-        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
-        (2, 18)
+        let __end = __sym2.2;
+        let __nt = super::__action51::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant4(__nt), __end));
+        (3, 16)
     }
     fn __reduce43<
         'input,
@@ -2161,13 +2486,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Start = StartBody => ActionFn(52);
-        let __sym0 = __pop_Variant13(__symbols);
+        // ListItems = Atom => ActionFn(52);
+        let __sym0 = __pop_Variant6(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
         let __nt = super::__action52::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant13(__nt), __end));
-        (1, 19)
+        __symbols.push((__start, __Symbol::Variant4(__nt), __end));
+        (1, 17)
     }
     fn __reduce44<
         'input,
@@ -2177,17 +2502,228 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Start = "\n"+, StartBody => ActionFn(53);
+        // ListItems = ListItems, ",", Atom => ActionFn(53);
+        assert!(__symbols.len() >= 3);
+        let __sym2 = __pop_Variant6(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
+        let __sym0 = __pop_Variant4(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym2.2;
+        let __nt = super::__action53::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant4(__nt), __end));
+        (3, 17)
+    }
+    fn __reduce45<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Name = r#"[a-z][a-zA-Z0-9_]*"# => ActionFn(54);
+        let __sym0 = __pop_Variant1(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action54::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
+        (1, 18)
+    }
+    fn __reduce46<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Name? = Name => ActionFn(61);
+        let __sym0 = __pop_Variant8(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action61::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant12(__nt), __end));
+        (1, 19)
+    }
+    fn __reduce47<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Name? =  => ActionFn(62);
+        let __start = __lookahead_start.cloned().or_else(|| __symbols.last().map(|s| s.2)).unwrap_or_default();
+        let __end = __start;
+        let __nt = super::__action62::<>(&__start, &__end);
+        __symbols.push((__start, __Symbol::Variant12(__nt), __end));
+        (0, 19)
+    }
+    fn __reduce48<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Number = r#"\\d+(\\.\\d+)?"# => ActionFn(56);
+        let __sym0 = __pop_Variant1(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action56::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant13(__nt), __end));
+        (1, 20)
+    }
+    fn __reduce49<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Number? = Number => ActionFn(59);
+        let __sym0 = __pop_Variant13(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action59::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant14(__nt), __end));
+        (1, 21)
+    }
+    fn __reduce50<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Number? =  => ActionFn(60);
+        let __start = __lookahead_start.cloned().or_else(|| __symbols.last().map(|s| s.2)).unwrap_or_default();
+        let __end = __start;
+        let __nt = super::__action60::<>(&__start, &__end);
+        __symbols.push((__start, __Symbol::Variant14(__nt), __end));
+        (0, 21)
+    }
+    fn __reduce51<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Part = PipeByName => ActionFn(40);
+        let __sym0 = __pop_Variant9(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action40::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
+        (1, 22)
+    }
+    fn __reduce52<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Part = Gate => ActionFn(41);
+        let __sym0 = __pop_Variant9(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action41::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
+        (1, 22)
+    }
+    fn __reduce53<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // PipeByName = Ref => ActionFn(42);
+        let __sym0 = __pop_Variant8(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action42::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
+        (1, 23)
+    }
+    fn __reduce54<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // PipeByName = Ref, "<-" => ActionFn(43);
         assert!(__symbols.len() >= 2);
-        let __sym1 = __pop_Variant13(__symbols);
+        let __sym1 = __pop_Variant0(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym1.2;
+        let __nt = super::__action43::<>(__sym0, __sym1);
+        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
+        (2, 23)
+    }
+    fn __reduce55<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Ref = Dotted => ActionFn(21);
+        let __sym0 = __pop_Variant8(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action21::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
+        (1, 24)
+    }
+    fn __reduce56<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Start = StartBody => ActionFn(67);
+        let __sym0 = __pop_Variant15(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action67::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant15(__nt), __end));
+        (1, 25)
+    }
+    fn __reduce57<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Start = "\n"+, StartBody => ActionFn(68);
+        assert!(__symbols.len() >= 2);
+        let __sym1 = __pop_Variant15(__symbols);
         let __sym0 = __pop_Variant2(__symbols);
         let __start = __sym0.0;
         let __end = __sym1.2;
-        let __nt = super::__action53::<>(__sym0, __sym1);
-        __symbols.push((__start, __Symbol::Variant13(__nt), __end));
-        (2, 19)
+        let __nt = super::__action68::<>(__sym0, __sym1);
+        __symbols.push((__start, __Symbol::Variant15(__nt), __end));
+        (2, 25)
     }
-    fn __reduce45<
+    fn __reduce58<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2199,10 +2735,10 @@ mod __parse__Start {
         let __start = __lookahead_start.cloned().or_else(|| __symbols.last().map(|s| s.2)).unwrap_or_default();
         let __end = __start;
         let __nt = super::__action2::<>(&__start, &__end);
-        __symbols.push((__start, __Symbol::Variant13(__nt), __end));
-        (0, 20)
+        __symbols.push((__start, __Symbol::Variant15(__nt), __end));
+        (0, 26)
     }
-    fn __reduce46<
+    fn __reduce59<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2210,17 +2746,17 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // StartBody = StartBody, Statement => ActionFn(54);
+        // StartBody = StartBody, Statement => ActionFn(69);
         assert!(__symbols.len() >= 2);
         let __sym1 = __pop_Variant3(__symbols);
-        let __sym0 = __pop_Variant13(__symbols);
+        let __sym0 = __pop_Variant15(__symbols);
         let __start = __sym0.0;
         let __end = __sym1.2;
-        let __nt = super::__action54::<>(__sym0, __sym1);
-        __symbols.push((__start, __Symbol::Variant13(__nt), __end));
-        (2, 20)
+        let __nt = super::__action69::<>(__sym0, __sym1);
+        __symbols.push((__start, __Symbol::Variant15(__nt), __end));
+        (2, 26)
     }
-    fn __reduce47<
+    fn __reduce60<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2228,18 +2764,18 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // StartBody = StartBody, Statement, "\n"+ => ActionFn(55);
+        // StartBody = StartBody, Statement, "\n"+ => ActionFn(70);
         assert!(__symbols.len() >= 3);
         let __sym2 = __pop_Variant2(__symbols);
         let __sym1 = __pop_Variant3(__symbols);
-        let __sym0 = __pop_Variant13(__symbols);
+        let __sym0 = __pop_Variant15(__symbols);
         let __start = __sym0.0;
         let __end = __sym2.2;
-        let __nt = super::__action55::<>(__sym0, __sym1, __sym2);
-        __symbols.push((__start, __Symbol::Variant13(__nt), __end));
-        (3, 20)
+        let __nt = super::__action70::<>(__sym0, __sym1, __sym2);
+        __symbols.push((__start, __Symbol::Variant15(__nt), __end));
+        (3, 26)
     }
-    fn __reduce48<
+    fn __reduce61<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2253,9 +2789,9 @@ mod __parse__Start {
         let __end = __sym0.2;
         let __nt = super::__action4::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
-        (1, 21)
+        (1, 27)
     }
-    fn __reduce49<
+    fn __reduce62<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2269,9 +2805,9 @@ mod __parse__Start {
         let __end = __sym0.2;
         let __nt = super::__action5::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
-        (1, 21)
+        (1, 27)
     }
-    fn __reduce50<
+    fn __reduce63<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2285,9 +2821,9 @@ mod __parse__Start {
         let __end = __sym0.2;
         let __nt = super::__action6::<>(__sym0);
         __symbols.push((__start, __Symbol::Variant3(__nt), __end));
-        (1, 21)
+        (1, 27)
     }
-    fn __reduce51<
+    fn __reduce64<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2295,17 +2831,49 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Target = Name, Number => ActionFn(18);
+        // Statement = ImportStmt => ActionFn(7);
+        let __sym0 = __pop_Variant3(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action7::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (1, 27)
+    }
+    fn __reduce65<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Statement = ExportStmt => ActionFn(8);
+        let __sym0 = __pop_Variant3(__symbols);
+        let __start = __sym0.0;
+        let __end = __sym0.2;
+        let __nt = super::__action8::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant3(__nt), __end));
+        (1, 27)
+    }
+    fn __reduce66<
+        'input,
+    >(
+        __lookahead_start: Option<&usize>,
+        __symbols: &mut alloc::vec::Vec<(usize,__Symbol<'input>,usize)>,
+        _: core::marker::PhantomData<(&'input ())>,
+    ) -> (usize, usize)
+    {
+        // Target = Name, Number => ActionFn(33);
         assert!(__symbols.len() >= 2);
-        let __sym1 = __pop_Variant11(__symbols);
-        let __sym0 = __pop_Variant9(__symbols);
+        let __sym1 = __pop_Variant13(__symbols);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym1.2;
-        let __nt = super::__action18::<>(__sym0, __sym1);
-        __symbols.push((__start, __Symbol::Variant14(__nt), __end));
-        (2, 22)
+        let __nt = super::__action33::<>(__sym0, __sym1);
+        __symbols.push((__start, __Symbol::Variant16(__nt), __end));
+        (2, 28)
     }
-    fn __reduce52<
+    fn __reduce67<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2313,15 +2881,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Target = Name => ActionFn(19);
-        let __sym0 = __pop_Variant9(__symbols);
+        // Target = Dotted => ActionFn(34);
+        let __sym0 = __pop_Variant8(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action19::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant14(__nt), __end));
-        (1, 22)
+        let __nt = super::__action34::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant16(__nt), __end));
+        (1, 28)
     }
-    fn __reduce53<
+    fn __reduce68<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2329,15 +2897,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Target = Number => ActionFn(20);
-        let __sym0 = __pop_Variant11(__symbols);
+        // Target = Number => ActionFn(35);
+        let __sym0 = __pop_Variant13(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action20::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant14(__nt), __end));
-        (1, 22)
+        let __nt = super::__action35::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant16(__nt), __end));
+        (1, 28)
     }
-    fn __reduce54<
+    fn __reduce69<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2345,15 +2913,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Target = List => ActionFn(21);
+        // Target = List => ActionFn(36);
         let __sym0 = __pop_Variant4(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action21::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant14(__nt), __end));
-        (1, 22)
+        let __nt = super::__action36::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant16(__nt), __end));
+        (1, 28)
     }
-    fn __reduce55<
+    fn __reduce70<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2361,15 +2929,15 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // Target = "*" => ActionFn(22);
+        // Target = "*" => ActionFn(37);
         let __sym0 = __pop_Variant0(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action22::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant14(__nt), __end));
-        (1, 22)
+        let __nt = super::__action37::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant16(__nt), __end));
+        (1, 28)
     }
-    fn __reduce56<
+    fn __reduce71<
         'input,
     >(
         __lookahead_start: Option<&usize>,
@@ -2377,13 +2945,13 @@ mod __parse__Start {
         _: core::marker::PhantomData<(&'input ())>,
     ) -> (usize, usize)
     {
-        // UpperName = r#"[A-Z][A-Z0-9]*"# => ActionFn(40);
+        // UpperName = r#"[A-Z][A-Z0-9]*"# => ActionFn(55);
         let __sym0 = __pop_Variant1(__symbols);
         let __start = __sym0.0;
         let __end = __sym0.2;
-        let __nt = super::__action40::<>(__sym0);
-        __symbols.push((__start, __Symbol::Variant9(__nt), __end));
-        (1, 23)
+        let __nt = super::__action55::<>(__sym0);
+        __symbols.push((__start, __Symbol::Variant8(__nt), __end));
+        (1, 29)
     }
 }
 #[allow(unused_imports)]
@@ -2467,6 +3035,176 @@ fn __action6<
 fn __action7<
     'input,
 >(
+    (_, __0, _): (usize, Statement, usize),
+) -> Statement
+{
+    __0
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action8<
+    'input,
+>(
+    (_, __0, _): (usize, Statement, usize),
+) -> Statement
+{
+    __0
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action9<
+    'input,
+>(
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, m, _): (usize, String, usize),
+) -> Statement
+{
+    Statement::Import { module: m, alias: None }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action10<
+    'input,
+>(
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, m, _): (usize, String, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, a, _): (usize, String, usize),
+) -> Statement
+{
+    Statement::Import { module: m, alias: Some(a) }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action11<
+    'input,
+>(
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, m, _): (usize, String, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+) -> Statement
+{
+    Statement::FromImport { module: m, items: Vec::new(), star: true }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action12<
+    'input,
+>(
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, m, _): (usize, String, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, items, _): (usize, Vec<(String, Option<String>)>, usize),
+) -> Statement
+{
+    Statement::FromImport { module: m, items, star: false }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action13<
+    'input,
+>(
+    (_, i, _): (usize, (String, Option<String>), usize),
+) -> Vec<(String, Option<String>)>
+{
+    vec![i]
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action14<
+    'input,
+>(
+    (_, mut v, _): (usize, Vec<(String, Option<String>)>, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, i, _): (usize, (String, Option<String>), usize),
+) -> Vec<(String, Option<String>)>
+{
+    { v.push(i); v }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action15<
+    'input,
+>(
+    (_, n, _): (usize, String, usize),
+) -> (String, Option<String>)
+{
+    (n, None)
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action16<
+    'input,
+>(
+    (_, n, _): (usize, String, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, a, _): (usize, String, usize),
+) -> (String, Option<String>)
+{
+    (n, Some(a))
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action17<
+    'input,
+>(
+    (_, __0, _): (usize, Tok<'input>, usize),
+    (_, __1, _): (usize, Tok<'input>, usize),
+    (_, __2, _): (usize, Tok<'input>, usize),
+) -> Statement
+{
+    Statement::Export { names: Vec::new(), star: true }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action18<
+    'input,
+>(
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, l, _): (usize, Vec<Atom>, usize),
+) -> Statement
+{
+    Statement::Export { names: l.iter().map(|a| match a { Atom::Name(n) => n.clone(), _ => String::new() }).collect(), star: false }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action19<
+    'input,
+>(
+    (_, n, _): (usize, String, usize),
+) -> String
+{
+    n
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action20<
+    'input,
+>(
+    (_, mut v, _): (usize, String, usize),
+    (_, _, _): (usize, Tok<'input>, usize),
+    (_, n, _): (usize, String, usize),
+) -> String
+{
+    { v.push('.'); v.push_str(&n); v }
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action21<
+    'input,
+>(
+    (_, d, _): (usize, String, usize),
+) -> String
+{
+    d
+}
+
+#[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
+fn __action22<
+    'input,
+>(
     (_, name, _): (usize, String, usize),
     (_, _, _): (usize, Tok<'input>, usize),
     (_, _, _): (usize, Tok<'input>, usize),
@@ -2478,7 +3216,7 @@ fn __action7<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action8<
+fn __action23<
     'input,
 >(
     (_, name, _): (usize, String, usize),
@@ -2492,7 +3230,7 @@ fn __action8<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action9<
+fn __action24<
     'input,
 >(
     (_, name, _): (usize, String, usize),
@@ -2504,7 +3242,7 @@ fn __action9<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action10<
+fn __action25<
     'input,
 >(
     (_, name, _): (usize, String, usize),
@@ -2516,7 +3254,7 @@ fn __action10<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action11<
+fn __action26<
     'input,
 >(
     (_, name, _): (usize, String, usize),
@@ -2528,7 +3266,7 @@ fn __action11<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action12<
+fn __action27<
     'input,
 >(
     (_, t, _): (usize, Target, usize),
@@ -2541,7 +3279,7 @@ fn __action12<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action13<
+fn __action28<
     'input,
 >(
     (_, t, _): (usize, Target, usize),
@@ -2555,7 +3293,7 @@ fn __action13<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action14<
+fn __action29<
     'input,
 >(
     (_, t, _): (usize, Target, usize),
@@ -2571,7 +3309,7 @@ fn __action14<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action15<
+fn __action30<
     'input,
 >(
     (_, g, _): (usize, Part, usize),
@@ -2581,7 +3319,7 @@ fn __action15<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action16<
+fn __action31<
     'input,
 >(
     (_, r, _): (usize, Part, usize),
@@ -2591,7 +3329,7 @@ fn __action16<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action17<
+fn __action32<
     'input,
 >(
     (_, _, _): (usize, Tok<'input>, usize),
@@ -2603,7 +3341,7 @@ fn __action17<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action18<
+fn __action33<
     'input,
 >(
     (_, n, _): (usize, String, usize),
@@ -2614,17 +3352,19 @@ fn __action18<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action19<
+fn __action34<
     'input,
 >(
-    (_, n, _): (usize, String, usize),
+    (_, d, _): (usize, String, usize),
 ) -> Target
 {
-    Target::Name(n)
+    {
+        if d.contains('.') { Target::Dotted(d) } else { Target::Name(d) }
+    }
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action20<
+fn __action35<
     'input,
 >(
     (_, n, _): (usize, Num, usize),
@@ -2634,7 +3374,7 @@ fn __action20<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action21<
+fn __action36<
     'input,
 >(
     (_, l, _): (usize, Vec<Atom>, usize),
@@ -2644,7 +3384,7 @@ fn __action21<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action22<
+fn __action37<
     'input,
 >(
     (_, __0, _): (usize, Tok<'input>, usize),
@@ -2654,7 +3394,7 @@ fn __action22<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action23<
+fn __action38<
     'input,
 >(
     (_, p, _): (usize, Part, usize),
@@ -2664,7 +3404,7 @@ fn __action23<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action24<
+fn __action39<
     'input,
 >(
     (_, mut v, _): (usize, Vec<Part>, usize),
@@ -2676,7 +3416,7 @@ fn __action24<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action25<
+fn __action40<
     'input,
 >(
     (_, __0, _): (usize, Part, usize),
@@ -2686,7 +3426,7 @@ fn __action25<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action26<
+fn __action41<
     'input,
 >(
     (_, __0, _): (usize, Part, usize),
@@ -2696,28 +3436,28 @@ fn __action26<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action27<
+fn __action42<
     'input,
 >(
-    (_, n, _): (usize, String, usize),
+    (_, r, _): (usize, String, usize),
 ) -> Part
 {
-    Part::Ref { name: n, rev: false }
+    Part::Ref { name: r, rev: false }
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action28<
+fn __action43<
     'input,
 >(
-    (_, n, _): (usize, String, usize),
+    (_, r, _): (usize, String, usize),
     (_, _, _): (usize, Tok<'input>, usize),
 ) -> Part
 {
-    Part::Ref { name: n, rev: true }
+    Part::Ref { name: r, rev: true }
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action29<
+fn __action44<
     'input,
 >(
     (_, n, _): (usize, String, usize),
@@ -2727,7 +3467,7 @@ fn __action29<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action30<
+fn __action45<
     'input,
 >(
     (_, n, _): (usize, String, usize),
@@ -2740,7 +3480,7 @@ fn __action30<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action31<
+fn __action46<
     'input,
 >(
     (_, a, _): (usize, Atom, usize),
@@ -2750,7 +3490,7 @@ fn __action31<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action32<
+fn __action47<
     'input,
 >(
     (_, mut v, _): (usize, Vec<Atom>, usize),
@@ -2762,7 +3502,7 @@ fn __action32<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action33<
+fn __action48<
     'input,
 >(
     (_, n, _): (usize, String, usize),
@@ -2773,17 +3513,19 @@ fn __action33<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action34<
+fn __action49<
     'input,
 >(
-    (_, n, _): (usize, String, usize),
+    (_, d, _): (usize, String, usize),
 ) -> Atom
 {
-    Atom::Name(n.to_string())
+    {
+        if d.contains('.') { Atom::Dotted(d) } else { Atom::Name(d) }
+    }
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action35<
+fn __action50<
     'input,
 >(
     (_, n, _): (usize, Num, usize),
@@ -2793,7 +3535,7 @@ fn __action35<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action36<
+fn __action51<
     'input,
 >(
     (_, _, _): (usize, Tok<'input>, usize),
@@ -2805,7 +3547,7 @@ fn __action36<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action37<
+fn __action52<
     'input,
 >(
     (_, a, _): (usize, Atom, usize),
@@ -2815,7 +3557,7 @@ fn __action37<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action38<
+fn __action53<
     'input,
 >(
     (_, mut v, _): (usize, Vec<Atom>, usize),
@@ -2827,7 +3569,7 @@ fn __action38<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action39<
+fn __action54<
     'input,
 >(
     (_, t, _): (usize, &'input str, usize),
@@ -2837,7 +3579,7 @@ fn __action39<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action40<
+fn __action55<
     'input,
 >(
     (_, t, _): (usize, &'input str, usize),
@@ -2847,7 +3589,7 @@ fn __action40<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action41<
+fn __action56<
     'input,
 >(
     (_, t, _): (usize, &'input str, usize),
@@ -2863,7 +3605,7 @@ fn __action41<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action42<
+fn __action57<
     'input,
 >(
     (_, __0, _): (usize, Vec<Atom>, usize),
@@ -2873,7 +3615,7 @@ fn __action42<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action43<
+fn __action58<
     'input,
 >(
     __lookbehind: &usize,
@@ -2884,7 +3626,7 @@ fn __action43<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action44<
+fn __action59<
     'input,
 >(
     (_, __0, _): (usize, Num, usize),
@@ -2894,7 +3636,7 @@ fn __action44<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action45<
+fn __action60<
     'input,
 >(
     __lookbehind: &usize,
@@ -2905,7 +3647,7 @@ fn __action45<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action46<
+fn __action61<
     'input,
 >(
     (_, __0, _): (usize, String, usize),
@@ -2915,7 +3657,7 @@ fn __action46<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action47<
+fn __action62<
     'input,
 >(
     __lookbehind: &usize,
@@ -2926,7 +3668,7 @@ fn __action47<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action48<
+fn __action63<
     'input,
 >(
     __lookbehind: &usize,
@@ -2937,7 +3679,7 @@ fn __action48<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action49<
+fn __action64<
     'input,
 >(
     (_, v, _): (usize, alloc::vec::Vec<Tok<'input>>, usize),
@@ -2947,7 +3689,7 @@ fn __action49<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action50<
+fn __action65<
     'input,
 >(
     (_, __0, _): (usize, Tok<'input>, usize),
@@ -2957,7 +3699,7 @@ fn __action50<
 }
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes, clippy::just_underscores_and_digits)]
-fn __action51<
+fn __action66<
     'input,
 >(
     (_, v, _): (usize, alloc::vec::Vec<Tok<'input>>, usize),
@@ -2969,7 +3711,7 @@ fn __action51<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action52<
+fn __action67<
     'input,
 >(
     __0: (usize, Vec<Statement>, usize),
@@ -2977,7 +3719,7 @@ fn __action52<
 {
     let __start0 = __0.0;
     let __end0 = __0.0;
-    let __temp0 = __action48(
+    let __temp0 = __action63(
         &__start0,
         &__end0,
     );
@@ -2990,7 +3732,7 @@ fn __action52<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action53<
+fn __action68<
     'input,
 >(
     __0: (usize, alloc::vec::Vec<Tok<'input>>, usize),
@@ -2999,7 +3741,7 @@ fn __action53<
 {
     let __start0 = __0.0;
     let __end0 = __0.2;
-    let __temp0 = __action49(
+    let __temp0 = __action64(
         __0,
     );
     let __temp0 = (__start0, __temp0, __end0);
@@ -3011,7 +3753,7 @@ fn __action53<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action54<
+fn __action69<
     'input,
 >(
     __0: (usize, Vec<Statement>, usize),
@@ -3020,7 +3762,7 @@ fn __action54<
 {
     let __start0 = __1.2;
     let __end0 = __1.2;
-    let __temp0 = __action48(
+    let __temp0 = __action63(
         &__start0,
         &__end0,
     );
@@ -3034,7 +3776,7 @@ fn __action54<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action55<
+fn __action70<
     'input,
 >(
     __0: (usize, Vec<Statement>, usize),
@@ -3044,7 +3786,7 @@ fn __action55<
 {
     let __start0 = __2.0;
     let __end0 = __2.2;
-    let __temp0 = __action49(
+    let __temp0 = __action64(
         __2,
     );
     let __temp0 = (__start0, __temp0, __end0);
@@ -3057,7 +3799,7 @@ fn __action55<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action56<
+fn __action71<
     'input,
 >(
     __0: (usize, String, usize),
@@ -3068,11 +3810,11 @@ fn __action56<
 {
     let __start0 = __2.0;
     let __end0 = __2.2;
-    let __temp0 = __action42(
+    let __temp0 = __action57(
         __2,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action30(
+    __action45(
         __0,
         __1,
         __temp0,
@@ -3082,7 +3824,7 @@ fn __action56<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action57<
+fn __action72<
     'input,
 >(
     __0: (usize, String, usize),
@@ -3092,12 +3834,12 @@ fn __action57<
 {
     let __start0 = __1.2;
     let __end0 = __2.0;
-    let __temp0 = __action43(
+    let __temp0 = __action58(
         &__start0,
         &__end0,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action30(
+    __action45(
         __0,
         __1,
         __temp0,
@@ -3107,7 +3849,7 @@ fn __action57<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action58<
+fn __action73<
     'input,
 >(
     __0: (usize, String, usize),
@@ -3119,11 +3861,11 @@ fn __action58<
 {
     let __start0 = __3.0;
     let __end0 = __3.2;
-    let __temp0 = __action46(
+    let __temp0 = __action61(
         __3,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action7(
+    __action22(
         __0,
         __1,
         __2,
@@ -3134,7 +3876,7 @@ fn __action58<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action59<
+fn __action74<
     'input,
 >(
     __0: (usize, String, usize),
@@ -3145,12 +3887,12 @@ fn __action59<
 {
     let __start0 = __2.2;
     let __end0 = __3.0;
-    let __temp0 = __action47(
+    let __temp0 = __action62(
         &__start0,
         &__end0,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action7(
+    __action22(
         __0,
         __1,
         __2,
@@ -3161,7 +3903,7 @@ fn __action59<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action60<
+fn __action75<
     'input,
 >(
     __0: (usize, String, usize),
@@ -3173,11 +3915,11 @@ fn __action60<
 {
     let __start0 = __3.0;
     let __end0 = __3.2;
-    let __temp0 = __action46(
+    let __temp0 = __action61(
         __3,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action8(
+    __action23(
         __0,
         __1,
         __2,
@@ -3188,7 +3930,7 @@ fn __action60<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action61<
+fn __action76<
     'input,
 >(
     __0: (usize, String, usize),
@@ -3199,12 +3941,12 @@ fn __action61<
 {
     let __start0 = __2.2;
     let __end0 = __3.0;
-    let __temp0 = __action47(
+    let __temp0 = __action62(
         &__start0,
         &__end0,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action8(
+    __action23(
         __0,
         __1,
         __2,
@@ -3215,7 +3957,7 @@ fn __action61<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action62<
+fn __action77<
     'input,
 >(
     __0: (usize, Target, usize),
@@ -3226,11 +3968,11 @@ fn __action62<
 {
     let __start0 = __2.0;
     let __end0 = __2.2;
-    let __temp0 = __action44(
+    let __temp0 = __action59(
         __2,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action12(
+    __action27(
         __0,
         __1,
         __temp0,
@@ -3240,7 +3982,7 @@ fn __action62<
 
 #[allow(clippy::too_many_arguments, clippy::needless_lifetimes,
     clippy::just_underscores_and_digits)]
-fn __action63<
+fn __action78<
     'input,
 >(
     __0: (usize, Target, usize),
@@ -3250,12 +3992,12 @@ fn __action63<
 {
     let __start0 = __1.2;
     let __end0 = __2.0;
-    let __temp0 = __action45(
+    let __temp0 = __action60(
         &__start0,
         &__end0,
     );
     let __temp0 = (__start0, __temp0, __end0);
-    __action12(
+    __action27(
         __0,
         __1,
         __temp0,

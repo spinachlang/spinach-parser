@@ -22,6 +22,7 @@ pub enum Atom {
     Name(String),
     Num(Num),
     QubitRef(String, Num),
+    Dotted(String),
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -31,6 +32,7 @@ pub enum Target {
     Num(Num),
     List(Vec<Atom>),
     QubitRef(String, Num),
+    Dotted(String),
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -65,6 +67,19 @@ pub enum Statement {
         target: Target,
         count: Option<Num>,
         pipeline: Vec<Part>,
+    },
+    Import {
+        module: String,
+        alias: Option<String>,
+    },
+    FromImport {
+        module: String,
+        items: Vec<(String, Option<String>)>,
+        star: bool,
+    },
+    Export {
+        names: Vec<String>,
+        star: bool,
     },
     Conditional {
         target: Target,

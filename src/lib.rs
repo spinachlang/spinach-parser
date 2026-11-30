@@ -1,6 +1,7 @@
 use lalrpop_util::ParseError;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use serde_json::json;
 
 mod ast;
 mod lexer;
@@ -25,23 +26,23 @@ fn line_col(code: &str, offset: usize) -> (usize, usize) {
     (line, col)
 }
 
-fn format_error(code: &str, err: ParseError<usize, lexer::Tok<'_>, &'static str>) -> String {
+fn locate(code: &str, err: ParseError<usize, lexer::Tok<'_>, &'static str>) -> (usize, usize, String) {
     match err {
         ParseError::InvalidToken { location } => {
             let (line, col) = line_col(code, location);
             let ch = code[location..].chars().next().unwrap_or(' ');
-            format!("line {line}, col {col}: invalid character '{ch}'")
+            (line, col, format!("invalid character '{ch}'"))
         }
         ParseError::UnrecognizedEof { location, .. } => {
             let (line, col) = line_col(code, location);
-            format!("line {line}, col {col}: unexpected end of input")
+            (line, col, "unexpected end of input".to_string())
         }
         ParseError::UnrecognizedToken { token, .. } => {
             let (line, col) = line_col(code, token.0);
-            format!("line {line}, col {col}: unexpected token '{}'", token.1)
+            (line, col, format!("unexpected token '{}'", token.1))
         }
-        ParseError::User { error } => error.to_string(),
-        other => format!("{other:?}"),
+        ParseError::User { error } => (1, 1, error.to_string()),
+        other => (1, 1, format!("{other:?}")),
     }
 }
 
@@ -111,6 +112,7 @@ fn validate(statements: &mut [Statement]) -> Result<(), String> {
                 }
                 convert_parts(pipeline)?;
             }
+            Statement::Import { .. } | Statement::FromImport { .. } | Statement::Export { .. } => {}
             Statement::Conditional {
                 target,
                 if_pipeline,
@@ -128,25 +130,38 @@ fn validate(statements: &mut [Statement]) -> Result<(), String> {
     Ok(())
 }
 
-#[pyfunction]
-fn parse(code: &str) -> PyResult<String> {
-    let tokens = lexer::tokenize(code).map_err(PyValueError::new_err)?;
+fn parse_inner(code: &str) -> Result<Vec<Statement>, (usize, usize, String)> {
+    let tokens = lexer::tokenize(code).map_err(|e| (1, 1, e.to_string()))?;
     let tokens: Vec<Result<(usize, lexer::Tok<'_>, usize), &'static str>> =
         tokens.into_iter().map(Ok).collect();
-    match spinach::StartParser::new().parse(tokens) {
-        Ok(mut statements) => {
-            if let Err(msg) = validate(&mut statements) {
-                return Err(PyValueError::new_err(msg));
-            }
-            serde_json::to_string(&statements)
-                .map_err(|e| PyValueError::new_err(format!("serialization error: {e}")))
-        }
-        Err(e) => Err(PyValueError::new_err(format_error(code, e))),
+    let mut statements = spinach::StartParser::new()
+        .parse(tokens)
+        .map_err(|e| locate(code, e))?;
+    validate(&mut statements).map_err(|msg| (1, 1, msg))?;
+    Ok(statements)
+}
+
+#[pyfunction]
+fn parse(code: &str) -> PyResult<String> {
+    match parse_inner(code) {
+        Ok(statements) => serde_json::to_string(&statements)
+            .map_err(|e| PyValueError::new_err(format!("serialization error: {e}"))),
+        Err((line, col, msg)) => Err(PyValueError::new_err(format!("line {line}, col {col}: {msg}"))),
     }
+}
+
+#[pyfunction]
+fn try_parse(code: &str) -> PyResult<String> {
+    let result = match parse_inner(code) {
+        Ok(statements) => json!({ "ok": true, "statements": statements }),
+        Err((line, col, msg)) => json!({ "ok": false, "line": line, "col": col, "message": msg }),
+    };
+    serde_json::to_string(&result).map_err(|e| PyValueError::new_err(format!("serialization error: {e}")))
 }
 
 #[pymodule]
 fn spinach_parser(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(parse, m)?)?;
+    m.add_function(wrap_pyfunction!(try_parse, m)?)?;
     Ok(())
 }

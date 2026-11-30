@@ -10,7 +10,12 @@ pub enum Tok<'input> {
     Lpar,
     Rpar,
     Star,
+    Dot,
     Newline,
+    ImportKw,
+    FromKw,
+    ExportKw,
+    AsKw,
     QKw,
     BKw,
     IfKw,
@@ -33,6 +38,11 @@ impl std::fmt::Display for Tok<'_> {
             Tok::Lpar => write!(f, "("),
             Tok::Rpar => write!(f, ")"),
             Tok::Star => write!(f, "*"),
+            Tok::Dot => write!(f, "."),
+            Tok::ImportKw => write!(f, "import"),
+            Tok::FromKw => write!(f, "from"),
+            Tok::ExportKw => write!(f, "export"),
+            Tok::AsKw => write!(f, "as"),
             Tok::Newline => write!(f, "\\n"),
             Tok::QKw => write!(f, "q"),
             Tok::BKw => write!(f, "b"),
@@ -113,6 +123,10 @@ pub fn tokenize(code: &str) -> Result<Vec<(usize, Tok<'_>, usize)>, &'static str
                 i += 1;
                 Tok::Star
             }
+            b'.' => {
+                i += 1;
+                Tok::Dot
+            }
             b'0'..=b'9' => {
                 i += 1;
                 while i < bytes.len() && bytes[i].is_ascii_digit() {
@@ -144,6 +158,11 @@ pub fn tokenize(code: &str) -> Result<Vec<(usize, Tok<'_>, usize)>, &'static str
                     "b" if prev == Some(Tok::Colon) => Tok::BKw,
                     "if" if is_value_like(prev) => Tok::IfKw,
                     "else" if matches!(prev, Some(Tok::Name(_)) | Some(Tok::IfKw)) => Tok::ElseKw,
+                    "import" if matches!(prev, None | Some(Tok::Newline) | Some(Tok::Name(_))) => Tok::ImportKw,
+                    "from" | "export" if matches!(prev, None | Some(Tok::Newline)) => {
+                        if word == "from" { Tok::FromKw } else { Tok::ExportKw }
+                    }
+                    "as" if matches!(prev, Some(Tok::Name(_))) => Tok::AsKw,
                     _ => Tok::Name(word),
                 }
             }
