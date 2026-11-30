@@ -18,7 +18,13 @@ extern {
         "(" => Tok::Lpar,
         ")" => Tok::Rpar,
         "*" => Tok::Star,
-        "." => Tok::Dot,
+        "~" => Tok::Tilde,
+        "==" => Tok::EqEq,
+        "!=" => Tok::NotEq,
+        "<=" => Tok::Le,
+        ">=" => Tok::Ge,
+        "<" => Tok::Lt,
+        ">" => Tok::Gt,
         "import" => Tok::ImportKw,
         "from" => Tok::FromKw,
         "export" => Tok::ExportKw,
@@ -28,8 +34,12 @@ extern {
         "b" => Tok::BKw,
         "if" => Tok::IfKw,
         "else" => Tok::ElseKw,
+        "and" => Tok::AndKw,
+        "or" => Tok::OrKw,
+        "not" => Tok::NotKw,
         r"[A-Z][A-Z0-9]*" => Tok::UpperName(<&'input str>),
         r"[a-z][a-zA-Z0-9_]*" => Tok::Name(<&'input str>),
+        r"[a-z][a-zA-Z0-9_]*(\.[a-z][a-zA-Z0-9_]*)+" => Tok::Dotted(<&'input str>),
         r"\d+(\.\d+)?" => Tok::Number(<&'input str>),
     }
 }
@@ -52,10 +62,15 @@ Statement: Statement = {
 };
 
 ImportStmt: Statement = {
-    "import" <m: Dotted> => Statement::Import { module: m, alias: None },
-    "import" <m: Dotted> "as" <a: Name> => Statement::Import { module: m, alias: Some(a) },
-    "from" <m: Dotted> "import" "*" => Statement::FromImport { module: m, items: Vec::new(), star: true },
-    "from" <m: Dotted> "import" <items: ImportItems> => Statement::FromImport { module: m, items, star: false },
+    "import" <m: ModName> => Statement::Import { module: m, alias: None },
+    "import" <m: ModName> "as" <a: Name> => Statement::Import { module: m, alias: Some(a) },
+    "from" <m: ModName> "import" "*" => Statement::FromImport { module: m, items: Vec::new(), star: true },
+    "from" <m: ModName> "import" <items: ImportItems> => Statement::FromImport { module: m, items, star: false },
+};
+
+ModName: String = {
+    <n: Name> => n,
+    <d: DottedName> => d,
 };
 
 ImportItems: Vec<(String, Option<String>)> = {
@@ -73,19 +88,23 @@ ExportStmt: Statement = {
     "export" ":" <l: List> => Statement::Export { names: l.iter().map(|a| match a { Atom::Name(n) => n.clone(), _ => String::new() }).collect(), star: false },
 };
 
-Dotted: String = {
+Ref: String = {
     <n: Name> => n,
-    <mut v: Dotted> "." <n: Name> => { v.push('.'); v.push_str(&n); v },
+    <d: DottedName> => d,
 };
-
-Ref: String = <d: Dotted> => d;
 
 Declaration: Statement = {
     <name: Name> ":" "q" <reg: Name?> <idx: Number> => Statement::QubitDecl { name, register: reg, index: idx },
     <name: Name> ":" "b" <reg: Name?> <idx: Number> => Statement::BitDecl { name, register: reg, index: idx },
     <name: Name> ":" <idx: Number> => Statement::QubitDecl { name, register: None, index: idx },
     <name: Name> ":" <items: List> => Statement::ListDecl { name, items },
-    <name: Name> ":" <p: GatePip> => Statement::InstructionDecl { name, pipeline: p },
+    <name: Name> "(" <params: Params> ")" ":" <p: GatePip> => Statement::InstructionDecl { name, params, pipeline: p },
+    <name: Name> ":" <p: GatePip> => Statement::InstructionDecl { name, params: Vec::new(), pipeline: p },
+};
+
+Params: Vec<String> = {
+    <n: Name> => vec![n],
+    <mut v: Params> "," <n: Name> => { v.push(n); v },
 };
 
 Action: Statement = {
@@ -93,21 +112,43 @@ Action: Statement = {
 };
 
 Conditional: Statement = {
-    <t: Target> "->" <p: CondPip> "if" <b: Ref> => Statement::Conditional { target: t, bit: b, if_pipeline: p, else_pipeline: None },
-    <t: Target> "->" <p: CondPip> "if" <b: Ref> "else" <p2: CondPip> => Statement::Conditional { target: t, bit: b, if_pipeline: p, else_pipeline: Some(p2) },
+    <t: Target> "->" <p: GatePip> "if" <c: Cond> => Statement::Conditional { target: t, cond: c, if_pipeline: p, else_pipeline: None },
+    <t: Target> "->" <p: GatePip> "if" <c: Cond> "else" <p2: GatePip> => Statement::Conditional { target: t, cond: c, if_pipeline: p, else_pipeline: Some(p2) },
 };
 
-CondPip: Vec<Part> = {
-    <g: Gate> => vec![g],
-    <r: PipeByName> => vec![r],
-    "(" <p: GatePip> ")" => p,
+Cond: Cond = { OrCond };
+OrCond: Cond = {
+    <l: OrCond> "or" <r: AndCond> => Cond::Or { conds: vec![l, r] },
+    AndCond => <>,
 };
+AndCond: Cond = {
+    <l: AndCond> "and" <r: NotCond> => Cond::And { conds: vec![l, r] },
+    NotCond => <>,
+};
+NotCond: Cond = {
+    "not" <c: NotCond> => Cond::Not { cond: Box::new(c) },
+    CondAtom => <>,
+};
+CondAtom: Cond = {
+    "(" <c: Cond> ")" => c,
+    <r: Ref> <op: CmpOp> <n: Number> => Cond::Compare { name: r, op, value: n },
+    <r: Ref> => Cond::Bit { name: r },
+};
+CmpOp: String = {
+    "==" => "==".to_string(),
+    "!=" => "!=".to_string(),
+    "<=" => "<=".to_string(),
+    ">=" => ">=".to_string(),
+    "<" => "<".to_string(),
+    ">" => ">".to_string(),
+};
+
+
 
 Target: Target = {
-    <n: Name> <i: Number> => Target::QubitRef(n, i),
-    <d: Dotted> => {
-        if d.contains('.') { Target::Dotted(d) } else { Target::Name(d) }
-    },
+    "q" <i: Number> => Target::QubitRef("q".to_string(), i),
+    <d: DottedName> => Target::Dotted(d),
+    <n: Name> => Target::Name(n),
     <n: Number> => Target::Num(n),
     <l: List> => Target::List(l),
     "*" => Target::Name("*".to_string()),
@@ -119,8 +160,32 @@ GatePip: Vec<Part> = {
 };
 
 Part: Part = {
+    <p: PartBase> => p,
+    <p: PartBase> "~" <cs: Controls> => Part::Controlled { inner: Box::new(p), controls: cs },
+};
+
+PartBase: Part = {
     PipeByName => <>,
     Gate => <>,
+    Call => <>,
+    Group => <>,
+};
+
+Call: Part = {
+    <n: Ref> "(" <a: Args?> ")" => Part::Call { name: n, args: a.unwrap_or_default(), rev: false },
+    <n: Ref> "(" <a: Args?> ")" "<-" => Part::Call { name: n, args: a.unwrap_or_default(), rev: true },
+};
+
+Group: Part = {
+    "(" <p: GatePip> ")" => Part::Group { parts: p },
+};
+
+Controls: Vec<Atom> = {
+    <l: List> => l,
+    "q" <i: Number> => vec![Atom::QubitRef("q".to_string(), i)],
+    <d: DottedName> => vec![Atom::Dotted(d)],
+    <n: Name> => vec![Atom::Name(n)],
+    <n: Number> => vec![Atom::Num(n)],
 };
 
 PipeByName: Part = {
@@ -139,11 +204,11 @@ Args: Vec<Atom> = {
 };
 
 Atom: Atom = {
-    <n: Name> <i: Number> => Atom::QubitRef(n, i),
-    <d: Dotted> => {
-        if d.contains('.') { Atom::Dotted(d) } else { Atom::Name(d) }
-    },
+    "q" <i: Number> => Atom::QubitRef("q".to_string(), i),
+    <d: DottedName> => Atom::Dotted(d),
+    <n: Name> => Atom::Name(n),
     <n: Number> => Atom::Num(n),
+    <l: List> => Atom::List(l),
 };
 
 List: Vec<Atom> = {
@@ -157,6 +222,7 @@ ListItems: Vec<Atom> = {
 
 Name: String = <t: r"[a-z][a-zA-Z0-9_]*"> => t.to_string();
 UpperName: String = <t: r"[A-Z][A-Z0-9]*"> => t.to_string();
+DottedName: String = <t: r"[a-z][a-zA-Z0-9_]*(\.[a-z][a-zA-Z0-9_]*)+"> => t.to_string();
 Number: Num = <t: r"\d+(\.\d+)?"> => {
     if t.contains('.') {
         Num::Float(t.parse().unwrap())

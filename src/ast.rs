@@ -23,6 +23,7 @@ pub enum Atom {
     Num(Num),
     QubitRef(String, Num),
     Dotted(String),
+    List(Vec<Atom>),
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -40,6 +41,19 @@ pub enum Target {
 pub enum Part {
     Gate { name: String, args: Vec<Atom> },
     Ref { name: String, rev: bool },
+    Call { name: String, args: Vec<Atom>, rev: bool },
+    Group { parts: Vec<Part> },
+    Controlled { inner: Box<Part>, controls: Vec<Atom> },
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum Cond {
+    Bit { name: String },
+    Compare { name: String, op: String, value: Num },
+    Not { cond: Box<Cond> },
+    And { conds: Vec<Cond> },
+    Or { conds: Vec<Cond> },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -61,6 +75,7 @@ pub enum Statement {
     },
     InstructionDecl {
         name: String,
+        params: Vec<String>,
         pipeline: Vec<Part>,
     },
     Action {
@@ -83,7 +98,7 @@ pub enum Statement {
     },
     Conditional {
         target: Target,
-        bit: String,
+        cond: Cond,
         if_pipeline: Vec<Part>,
         else_pipeline: Option<Vec<Part>>,
     },

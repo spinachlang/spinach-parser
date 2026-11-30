@@ -11,6 +11,13 @@ pub enum Tok<'input> {
     Rpar,
     Star,
     Dot,
+    Tilde,
+    EqEq,
+    NotEq,
+    Le,
+    Ge,
+    Lt,
+    Gt,
     Newline,
     ImportKw,
     FromKw,
@@ -20,8 +27,12 @@ pub enum Tok<'input> {
     BKw,
     IfKw,
     ElseKw,
+    AndKw,
+    OrKw,
+    NotKw,
     UpperName(&'input str),
     Name(&'input str),
+    Dotted(&'input str),
     Number(&'input str),
 }
 
@@ -39,16 +50,26 @@ impl std::fmt::Display for Tok<'_> {
             Tok::Rpar => write!(f, ")"),
             Tok::Star => write!(f, "*"),
             Tok::Dot => write!(f, "."),
+            Tok::Tilde => write!(f, "~"),
+            Tok::EqEq => write!(f, "=="),
+            Tok::NotEq => write!(f, "!="),
+            Tok::Le => write!(f, "<="),
+            Tok::Ge => write!(f, ">="),
+            Tok::Lt => write!(f, "<"),
+            Tok::Gt => write!(f, ">"),
+            Tok::Newline => write!(f, "\\n"),
             Tok::ImportKw => write!(f, "import"),
             Tok::FromKw => write!(f, "from"),
             Tok::ExportKw => write!(f, "export"),
             Tok::AsKw => write!(f, "as"),
-            Tok::Newline => write!(f, "\\n"),
             Tok::QKw => write!(f, "q"),
             Tok::BKw => write!(f, "b"),
             Tok::IfKw => write!(f, "if"),
             Tok::ElseKw => write!(f, "else"),
-            Tok::UpperName(s) | Tok::Name(s) | Tok::Number(s) => write!(f, "{s}"),
+            Tok::AndKw => write!(f, "and"),
+            Tok::OrKw => write!(f, "or"),
+            Tok::NotKw => write!(f, "not"),
+            Tok::UpperName(s) | Tok::Name(s) | Tok::Dotted(s) | Tok::Number(s) => write!(f, "{s}"),
         }
     }
 }
@@ -56,7 +77,12 @@ impl std::fmt::Display for Tok<'_> {
 fn is_value_like(t: Option<Tok<'_>>) -> bool {
     matches!(
         t,
-        Some(Tok::UpperName(_)) | Some(Tok::Name(_)) | Some(Tok::Number(_)) | Some(Tok::Rpar) | Some(Tok::Rsqb)
+        Some(Tok::UpperName(_))
+            | Some(Tok::Name(_))
+            | Some(Tok::Dotted(_))
+            | Some(Tok::Number(_))
+            | Some(Tok::Rpar)
+            | Some(Tok::Rsqb)
     )
 }
 
@@ -90,6 +116,35 @@ pub fn tokenize(code: &str) -> Result<Vec<(usize, Tok<'_>, usize)>, &'static str
             b'<' if code[i..].starts_with("<-") => {
                 i += 2;
                 Tok::ReverseArrow
+            }
+            b'<' if code[i..].starts_with("<=") => {
+                i += 2;
+                Tok::Le
+            }
+            b'<' => {
+                i += 1;
+                Tok::Lt
+            }
+            b'>' if code[i..].starts_with(">=") => {
+                i += 2;
+                Tok::Ge
+            }
+            b'>' => {
+                i += 1;
+                Tok::Gt
+            }
+            b'=' if code[i..].starts_with("==") => {
+                i += 2;
+                Tok::EqEq
+            }
+            b'!' if code[i..].starts_with("!=") => {
+                i += 2;
+                Tok::NotEq
+            }
+            b'=' | b'!' => return Err("invalid character; use '==' or '!=' for comparison"),
+            b'~' => {
+                i += 1;
+                Tok::Tilde
             }
             b':' => {
                 i += 1;
@@ -152,18 +207,48 @@ pub fn tokenize(code: &str) -> Result<Vec<(usize, Tok<'_>, usize)>, &'static str
                 while i < bytes.len() && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_') {
                     i += 1;
                 }
-                let word = &code[start..i];
-                match word {
-                    "q" if prev == Some(Tok::Colon) => Tok::QKw,
-                    "b" if prev == Some(Tok::Colon) => Tok::BKw,
-                    "if" if is_value_like(prev) => Tok::IfKw,
-                    "else" if matches!(prev, Some(Tok::Name(_)) | Some(Tok::IfKw)) => Tok::ElseKw,
-                    "import" if matches!(prev, None | Some(Tok::Newline) | Some(Tok::Name(_))) => Tok::ImportKw,
-                    "from" | "export" if matches!(prev, None | Some(Tok::Newline)) => {
-                        if word == "from" { Tok::FromKw } else { Tok::ExportKw }
+                // dotted navigation a.b.c is a single token (like Python)
+                while i + 1 < bytes.len()
+                    && bytes[i] == b'.'
+                    && bytes[i + 1].is_ascii_lowercase()
+                {
+                    i += 1;
+                    while i < bytes.len() && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_') {
+                        i += 1;
                     }
-                    "as" if matches!(prev, Some(Tok::Name(_))) => Tok::AsKw,
-                    _ => Tok::Name(word),
+                }
+                let word = &code[start..i];
+                if word.contains('.') {
+                    Tok::Dotted(word)
+                } else {
+                    // `q 0` (qubit reference) lexes as the q keyword when a number follows
+                    let mut j = i;
+                    while j < bytes.len() && (bytes[j] == b' ' || bytes[j] == b'\t') {
+                        j += 1;
+                    }
+                    let number_follows = j < bytes.len() && bytes[j].is_ascii_digit();
+                    match word {
+                        "q" if prev == Some(Tok::Colon) || number_follows => Tok::QKw,
+                        "b" if prev == Some(Tok::Colon) => Tok::BKw,
+                        "if" if is_value_like(prev) => Tok::IfKw,
+                        "else" if is_value_like(prev) => Tok::ElseKw,
+                        "and" | "or" if is_value_like(prev) => {
+                            if word == "and" { Tok::AndKw } else { Tok::OrKw }
+                        }
+                        "not" if matches!(
+                            prev,
+                            Some(Tok::IfKw) | Some(Tok::AndKw) | Some(Tok::OrKw) | Some(Tok::NotKw)
+                        ) => Tok::NotKw,
+                        "import" if matches!(
+                            prev,
+                            None | Some(Tok::Newline) | Some(Tok::Name(_)) | Some(Tok::Dotted(_))
+                        ) => Tok::ImportKw,
+                        "from" | "export" if matches!(prev, None | Some(Tok::Newline)) => {
+                            if word == "from" { Tok::FromKw } else { Tok::ExportKw }
+                        }
+                        "as" if matches!(prev, Some(Tok::Name(_)) | Some(Tok::Dotted(_))) => Tok::AsKw,
+                        _ => Tok::Name(word),
+                    }
                 }
             }
             _ => return Err("invalid character"),

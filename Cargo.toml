@@ -1,6 +1,6 @@
 [package]
 name = "spinach-parser"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Fast Rust (LALRPOP) parser for the Spinach language, exposed to Python via pyo3"
 authors = ["Cedrick Gauthier"]

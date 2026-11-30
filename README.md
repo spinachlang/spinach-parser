@@ -26,3 +26,8 @@ maturin build --release   # wheel lands in target/wheels/
 ```
 
 Requires a Rust toolchain (`rustup`) and Python >= 3.10 (abi3 wheel).
+
+Also supported: parameterized pipelines (`rot(t) : RZ(t)` called as `q 0 -> rot(0.25)`),
+quantum control (`q 1 -> X ~ q 0`), rich classical conditions
+(`q -> X if bits == 3 and not b0`), basis measurement (`MX`/`MY`/`MZ`) and state
+preparation (`qs -> PREP([0.5, 0.5, 0.5, 0.5])`). See the spinachlang docs for details.

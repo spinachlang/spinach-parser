@@ -55,9 +55,17 @@ fn expect_q(name: &str) -> Result<(), String> {
 }
 
 fn convert_atom(atom: &mut Atom) -> Result<(), String> {
-    if let Atom::QubitRef(name, num) = atom {
-        expect_q(name)?;
-        *atom = Atom::Num(*num);
+    match atom {
+        Atom::QubitRef(name, num) => {
+            expect_q(name)?;
+            *atom = Atom::Num(*num);
+        }
+        Atom::List(items) => {
+            for item in items.iter_mut() {
+                convert_atom(item)?;
+            }
+        }
+        _ => {}
     }
     Ok(())
 }
@@ -80,10 +88,20 @@ fn convert_target(target: &mut Target) -> Result<(), String> {
 
 fn convert_parts(parts: &mut [Part]) -> Result<(), String> {
     for part in parts.iter_mut() {
-        if let Part::Gate { args, .. } = part {
-            for arg in args.iter_mut() {
-                convert_atom(arg)?;
+        match part {
+            Part::Gate { args, .. } | Part::Call { args, .. } => {
+                for arg in args.iter_mut() {
+                    convert_atom(arg)?;
+                }
             }
+            Part::Group { parts: inner } => convert_parts(inner)?,
+            Part::Controlled { inner, controls } => {
+                convert_parts(std::slice::from_mut(inner.as_mut()))?;
+                for ctl in controls.iter_mut() {
+                    convert_atom(ctl)?;
+                }
+            }
+            Part::Ref { .. } => {}
         }
     }
     Ok(())
@@ -100,7 +118,15 @@ fn validate(statements: &mut [Statement]) -> Result<(), String> {
                     convert_atom(item)?;
                 }
             }
-            Statement::InstructionDecl { pipeline, .. } => convert_parts(pipeline)?,
+            Statement::InstructionDecl { name, params, pipeline } => {
+                let mut seen = std::collections::HashSet::new();
+                for p in params.iter() {
+                    if !seen.insert(p) {
+                        return Err(format!("pipeline {name:?} declares parameter {p:?} twice"));
+                    }
+                }
+                convert_parts(pipeline)?
+            }
             Statement::Action {
                 target,
                 count,
